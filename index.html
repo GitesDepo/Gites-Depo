@@ -53,10 +53,10 @@
 <div class="card"><label class="l">WhatsApp uyarısı (CallMeBot)</label>
 <input id="aTel" type="text" inputmode="tel" placeholder="Telefon, ülke kodlu: 905xxxxxxxxx"><input id="aKey" class="gap" type="text" placeholder="CallMeBot API anahtarı">
 <button class="go" onclick="ayarKaydet()">Kaydet</button><button class="go sec" onclick="testUyari()" style="margin-top:10px">Test mesajı gönder</button><div id="m4a" class="msg"></div></div>
-<div class="card"><label class="l">Çalışan ekle</label>
+<div class="card"><label class="l">Personel ekle</label>
 <input id="uAd" type="text" placeholder="Ad Soyad"><input id="uK" class="gap" type="text" placeholder="Kullanıcı adı (a-z, 0-9)" autocapitalize="none">
 <input id="uS" class="gap" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="new-password">
-<select id="uR" class="gap"><option value="calisan">Çalışan</option><option value="admin">Yönetici</option></select>
+<select id="uR" class="gap"><option value="teknisyen">Teknisyen</option><option value="tekniker">Tekniker</option><option value="ustabasi">Ustabaşı</option><option value="depo">Depo Sorumlusu</option><option value="personel">Atölye Personeli</option><option value="admin">Yönetici</option></select>
 <button class="go" onclick="kullaniciEkle()">Ekle</button><div id="m4b" class="msg"></div><div id="uListe" style="margin-top:12px"></div></div></section>
 </div></div>
 <div id="modal" class="ov"><div class="sheet"><h3 id="mB">Onayla</h3><p id="mTxt"></p><div class="bt"><button onclick="mKapat()">Vazgeç</button><button id="mY" class="y" onclick="mOnay()">Kaydet</button></div></div></div>

@@ -1,5 +1,5 @@
-const V='gites-depo-v1';
-const SHELL=['./','index.html','style.css','app.js','firebase-config.js','manifest.webmanifest','icons/g.png','icons/icon-192.png','icons/icon-512.png'];
+const V='gites-depo-v2';
+const SHELL=['./','index.html','style.css','app.js','firebase-config.js','manifest.webmanifest','g.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f2c"><title>GİTES Depo</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap">
+<header><div class="mark glass"><img src="icons/g.png" alt="GİTES"></div>
+<div class="ttl"><small>GİTES · Depo Takip</small><b>Depo</b></div>
+<div id="kim" class="glass hid" style="cursor:pointer" onclick="cikisSor()"></div></header>
+<div id="yuk" class="spin"><div class="ring"></div>Yükleniyor...</div>
+<div id="giris" class="hid"><div class="card glass" style="padding:24px">
+<h2 style="margin:0 0 4px;font-size:26px;letter-spacing:-.03em">Giriş</h2>
+<p style="margin:0 0 20px;color:var(--mu)">GİTES çalışanlarına özel depo uygulaması.</p>
+<label class="l">Kullanıcı adı</label><input id="gk" type="text" autocomplete="username" autocapitalize="none">
+<label class="l">Şifre</label><input id="gs" type="password" autocomplete="current-password">
+<button class="go" onclick="girisYap()">Giriş yap</button><div id="gm" class="msg"></div></div></div>
+<div id="app" class="hid">
+<div class="tabs glass"><button id="t1" class="on" onclick="sekme(1)">Kayıt</button><button id="t2" onclick="sekme(2)">Stok</button><button id="t3" onclick="sekme(3)">Geçmiş</button><button id="t4" class="hid" onclick="sekme(4)">Yönetim</button></div>
+<section id="s1">
+  <div class="card glass">
+    <label class="l">İşlem</label>
+    <div class="seg">
+      <button id="bC" class="cik on" onclick="islemSec('Çıkış')">Çıkış · aldım</button>
+      <button id="bG" class="gir" onclick="islemSec('Giriş')">Giriş · getirdim</button>
+    </div>
+    <label class="l">Malzeme</label>
+    <select id="mal" onchange="malSecildi()"></select>
+    <div id="info" class="info"></div>
+    <label class="l">Miktar</label>
+    <div class="qty">
+      <button onclick="art(-1)">−</button>
+      <input id="mik" type="number" inputmode="decimal" min="0" step="any" value="1">
+      <button onclick="art(1)">+</button>
+    </div>
+    <button id="kay" class="go" onclick="gonder()">Kaydet</button>
+    <div id="msg" class="msg"></div>
+  </div>
+</section>
+<section id="s2" class="hid">
+  <div class="stats">
+    <div class="stat glass"><b id="sT">0</b><span>Toplam kalem</span></div>
+    <div class="stat glass"><b id="sA" style="color:var(--warn)">0</b><span>Azalan</span></div>
+    <div class="stat glass"><b id="sB" style="color:var(--bad)">0</b><span>Biten</span></div>
+  </div>
+  <div class="card glass">
+    <input id="ara" type="text" placeholder="Malzeme ara..." oninput="listeCiz()">
+    <div class="filt"><input id="az" type="checkbox" onchange="listeCiz()"><label for="az">Sadece azalanları göster</label></div>
+  </div>
+  <div class="card glass" id="liste"></div>
+</section>
+<section id="s3" class="hid">
+  <div class="card glass" id="gecmis"></div>
+</section>
+<section id="s4" class="hid">
+<div class="card glass"><label class="l">WhatsApp uyarısı (CallMeBot)</label>
+<input id="aTel" type="text" inputmode="tel" placeholder="Telefon, ülke kodlu: 905xxxxxxxxx">
+<input id="aKey" class="gap" type="text" placeholder="CallMeBot API anahtarı">
+<button class="go" onclick="ayarKaydet()">Kaydet</button>
+<button class="go sec" onclick="testUyari()" style="margin-top:10px">Test mesajı gönder</button><div id="m4a" class="msg"></div></div>
+<div class="card glass"><label class="l">Kullanıcı ekle</label>
+<input id="uAd" type="text" placeholder="Ad Soyad"><input id="uK" class="gap" type="text" placeholder="Kullanıcı adı (a-z, 0-9)" autocapitalize="none">
+<input id="uS" class="gap" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="new-password">
+<select id="uR" class="gap"><option value="calisan">Çalışan</option><option value="admin">Yönetici</option></select>
+<button class="go" onclick="kullaniciEkle()">Ekle</button><div id="m4b" class="msg"></div><div id="uListe" style="margin-top:12px"></div></div>
+<div class="card glass"><label class="l">Malzeme ekle / güncelle</label>
+<p style="margin:0 0 10px;color:var(--mu);font-size:13px;line-height:1.5">Her satıra bir malzeme: kod;ad;birim;raf;başlangıç stoğu;minimum. Excel'den kopyalayıp yapıştırabilirsiniz. Mevcut kodlar güncellenir, stok miktarı değişmez.</p>
+<textarea id="tMal" placeholder="M001;M8x30 Cıvata;adet;A1;500;200"></textarea>
+<button class="go" onclick="malzemeEkle()">Ekle / güncelle</button><div id="m4c" class="msg"></div></div>
+</section></div></div>
+<div id="modal"><div class="sheet glass"><h3 id="mB">Onayla</h3><p id="mTxt"></p><div class="bt"><button onclick="mKapat()">Vazgeç</button><button id="mY" class="y" onclick="mOnay()">Kaydet</button></div></div></div>
+<script type="module" src="app.js"></script></body></html>

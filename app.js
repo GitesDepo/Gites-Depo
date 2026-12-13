@@ -9,7 +9,8 @@ function $(i){return document.getElementById(i);}
 function norm(u){return String(u||'').trim().toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c');}
 function mesaj(id,t,ok){var m=$(id);m.className='msg '+(ok?'ok':'er');m.textContent=t;}
 function goster(id){['yuk','giris','app'].forEach(function(x){$(x).classList.toggle('hid',x!==id);});}
-function sekme(n){for(var i=1;i<=4;i++){$('s'+i).classList.toggle('hid',i!==n);$('t'+i).classList.toggle('on',i===n);}}
+var PG=[["Stok kaydı","Depodan aldığınız ya da getirdiğiniz malzemeyi kaydedin."],["Stok durumu","Tüm malzemelerin anlık miktarı."],["Hareketler","Son 15 stok hareketi."],["Malzemeler","Malzeme ekleyin, düzenleyin ya da Excel'den aktarın."],["Ayarlar","Çalışanlar ve uyarı ayarları."]];
+function sekme(n){for(var i=1;i<=5;i++){$('s'+i).classList.toggle('hid',i!==n);$('t'+i).classList.toggle('on',i===n);}$('pgT').textContent=PG[n-1][0];$('pgS').textContent=PG[n-1][1];window.scrollTo(0,0);}
 function sor(b,t,y,fn){$('mB').textContent=b;$('mTxt').textContent=t;$('mY').textContent=y;FN=fn;$('modal').classList.add('on');}
 function mKapat(){$('modal').classList.remove('on');FN=null;}
 function mOnay(){var f=FN;mKapat();if(f)f();}
@@ -39,7 +40,7 @@ function listeCiz(){
     if(q&&(m.ad+' '+m.kod).toLowerCase().indexOf(q)<0)return;
     if(az&&m.durum==='Yeterli')return;
     var s=sinif(m.durum),yuz=Math.max(3,Math.min(100,Math.round(m.mevcut/Math.max(m.min*2,1)*100)));
-    h+='<div class="row"'+(ME&&ME.rol==='admin'?' onclick="duzenle(\''+m.id+'\')" style="cursor:pointer"':'')+'><div class="top"><div class="n">'+esc(m.ad)+'<small>'+esc(m.kod)+' · Raf '+esc(m.raf)+' · min '+m.min+'</small></div><div class="q">'+m.mevcut+' '+esc(m.birim)+'</div><span class="pill '+s+'">'+etiket(m.durum)+'</span></div><div class="bar '+s+'"><i style="width:'+yuz+'%"></i></div></div>';
+    h+='<div class="row"><div class="top"><div class="n">'+esc(m.ad)+'<small>'+esc(m.kod)+' · Raf '+esc(m.raf)+' · min '+m.min+'</small></div><div class="q">'+m.mevcut+' '+esc(m.birim)+'</div><span class="pill '+s+'">'+etiket(m.durum)+'</span></div><div class="bar '+s+'"><i style="width:'+yuz+'%"></i></div></div>';
   });
   $('liste').innerHTML=h||'<div style="color:var(--mu)">Sonuç yok.</div>';
 }
@@ -59,14 +60,14 @@ function kullaniciCiz(){
 }
 function hata(e){console.error(e);}
 function basla(){
-  goster('app');
+  goster('app');sekme(1);
   $('kim').classList.remove('hid');
   $('kim').innerHTML='<i>'+esc(ME.ad.charAt(0).toUpperCase())+'</i><span><b>'+esc(ME.ad)+'</b>'+(ME.rol==='admin'?'Yönetici':'Çalışan')+'</span>';
-  $('t4').classList.toggle('hid',ME.rol!=='admin');$('ipucu').classList.toggle('hid',ME.rol!=='admin');
+  $('t4').classList.toggle('hid',ME.rol!=='admin');$('t5').classList.toggle('hid',ME.rol!=='admin');
   unsub.push(onSnapshot(query(collection(db,'items'),orderBy('ad')),function(s){
     STOK=s.docs.map(function(d){var x=d.data();return{id:d.id,kod:x.kod,ad:x.ad,birim:x.birim,raf:x.raf,mevcut:x.miktar,min:x.min,
       durum:x.miktar<=0?'STOK BİTTİ':(x.miktar<=x.min?'SİPARİŞ VER':'Yeterli')};});
-    doldur();},hata));
+    doldur();malListe();},hata));
   unsub.push(onSnapshot(query(collection(db,'moves'),orderBy('zaman','desc'),limit(15)),function(s){MOVES=s.docs.map(function(d){return d.data();});gecmisCiz();},hata));
   unsub.push(onSnapshot(doc(db,'config','uyari'),function(s){AYAR=s.exists()?s.data():{};$('aTel').value=AYAR.telefon||'';$('aKey').value=AYAR.apikey||'';},hata));
   if(ME.rol==='admin')unsub.push(onSnapshot(collection(db,'users'),function(s){USERS=s.docs.map(function(d){return Object.assign({id:d.id},d.data());});kullaniciCiz();},hata));
@@ -146,22 +147,7 @@ async function kullaniciEkle(){
   deleteApp(ikinci);
 }
 async function aktifDegis(id,v){try{await updateDoc(doc(db,'users',id),{aktif:v});}catch(e){alert('Hata: '+e.message);}}
-async function malzemeEkle(){
-  var b=writeBatch(db),n=0,bad=[];
-  $('tMal').value.split('\n').map(function(s){return s.trim();}).filter(Boolean).forEach(function(s,i){
-    var p=s.split(/[;\t]/).map(function(x){return x.trim();}),kod=p[0],ad=p[1];
-    if(!kod||!ad){bad.push(i+1);return;}
-    var id=kod.replace(/[\/\s]/g,'_'),num=function(x){return Number(String(x||'0').replace(',','.'))||0;};
-    var a={kod:kod,ad:ad,birim:p[2]||'adet',raf:p[3]||'',min:num(p[5])};
-    if(STOK.some(function(x){return x.id===id;}))b.update(doc(db,'items',id),a);
-    else b.set(doc(db,'items',id),Object.assign(a,{miktar:num(p[4]),uyari:false}));
-    n++;
-  });
-  if(bad.length)return mesaj('m4c','Satır '+bad.join(', ')+' eksik (kod ve ad gerekli). Hiçbiri eklenmedi.',false);
-  if(!n)return mesaj('m4c','Eklenecek satır yok.',false);
-  try{await b.commit();mesaj('m4c',n+' malzeme işlendi.',true);$('tMal').value='';}catch(e){mesaj('m4c','Hata: '+e.message,false);}
-}
-Object.assign(window,{sekme:sekme,islemSec:islemSec,art:art,malSecildi:malSecildi,listeCiz:listeCiz,gonder:gonder,mKapat:mKapat,mOnay:mOnay,girisYap:girisYap,cikisSor:cikisSor,ayarKaydet:ayarKaydet,testUyari:testUyari,kullaniciEkle:kullaniciEkle,aktifDegis:aktifDegis,malzemeEkle:malzemeEkle,duzenle:duzenle,duzenleKaydet:duzenleKaydet,eKapat:eKapat,malzemeSil:malzemeSil,excelSec:excelSec,onizlemeYenile:onizlemeYenile,tumSec:tumSec,rowSec:rowSec,excelUygula:excelUygula});
+Object.assign(window,{sekme:sekme,islemSec:islemSec,art:art,malSecildi:malSecildi,listeCiz:listeCiz,gonder:gonder,mKapat:mKapat,mOnay:mOnay,girisYap:girisYap,cikisSor:cikisSor,ayarKaydet:ayarKaydet,testUyari:testUyari,kullaniciEkle:kullaniciEkle,aktifDegis:aktifDegis,malListe:malListe,duzenle:duzenle,duzenleKaydet:duzenleKaydet,eKapat:eKapat,malzemeSil:malzemeSil,xAc:xAc,excelSec:excelSec,onizlemeYenile:onizlemeYenile,tumSec:tumSec,rowSec:rowSec,excelUygula:excelUygula});
 $('gs').addEventListener('keydown',function(e){if(e.key==='Enter')girisYap();});
 if(CONFIG.apiKey.indexOf('BURAYA')===0)$('yuk').innerHTML='<b>Kurulum eksik</b><br><br>firebase-config.js dosyasını Firebase bilgilerinizle doldurun.';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
@@ -172,21 +158,41 @@ var AL={kod:['kod','stokkodu','malzemekodu'],ad:['malzemeadi','malzeme','ad','ur
 function num(x){return Number(String(x==null?'':x).replace(',','.'))||0;}
 function hn(s){return norm(String(s)).replace(/[^a-z0-9]/g,'');}
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on');},3800);}
+var SVG_EDIT='<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
+function xAc(){$('xPanel').classList.toggle('hid');}
+function malListe(){
+  if(!ME||ME.rol!=='admin')return;
+  var q=$('mAra').value.toLowerCase(),h='';
+  STOK.forEach(function(m){
+    if(q&&(m.ad+' '+m.kod).toLowerCase().indexOf(q)<0)return;
+    h+='<div class="row"><div class="top"><div class="n">'+esc(m.ad)+'<small>'+esc(m.kod)+' · Raf '+esc(m.raf)+' · min '+m.min+'</small></div><div class="q">'+m.mevcut+' '+esc(m.birim)+'</div><button class="ib" aria-label="Düzenle" onclick="duzenle(\''+m.id+'\')">'+SVG_EDIT+'</button></div></div>';
+  });
+  $('mListe').innerHTML=h||'<div style="color:var(--mu)">Malzeme yok.</div>';
+}
 function duzenle(id){
-  var m=STOK.filter(function(x){return x.id===id;})[0];
-  if(!m||!ME||ME.rol!=='admin')return;
-  EDITID=id;$('eAd').value=m.ad;$('eBirim').value=m.birim;$('eRaf').value=m.raf;$('eMin').value=m.min;$('eMik').value=m.mevcut;
-  $('mE').className='msg';$('eModal').classList.add('on');
+  if(!ME||ME.rol!=='admin')return;
+  var m=id?STOK.filter(function(x){return x.id===id;})[0]:null;
+  if(id&&!m)return;
+  EDITID=id||null;
+  $('eT').textContent=m?'Malzemeyi düzenle':'Yeni malzeme';
+  $('eKod').value=m?m.kod:'';$('eKod').readOnly=!!m;
+  $('eAd').value=m?m.ad:'';$('eBirim').value=m?m.birim:'adet';$('eRaf').value=m?m.raf:'';
+  $('eMin').value=m?m.min:0;$('eMik').value=m?m.mevcut:0;
+  $('eSil').classList.toggle('hid',!m);$('mE').className='msg';$('eModal').classList.add('on');
 }
 function eKapat(){$('eModal').classList.remove('on');}
 async function duzenleKaydet(){
-  var ad=$('eAd').value.trim(),min=num($('eMin').value),mik=num($('eMik').value);
-  if(!ad)return mesaj('mE','Malzeme adı boş olamaz.',false);
-  if(STOK.some(function(x){return x.ad===ad&&x.id!==EDITID;}))return mesaj('mE','Aynı adlı başka bir malzeme var.',false);
+  var kod=$('eKod').value.trim(),ad=$('eAd').value.trim(),min=num($('eMin').value),mik=num($('eMik').value);
+  var birim=$('eBirim').value.trim()||'adet',raf=$('eRaf').value.trim();
+  if(!ad||(!EDITID&&!kod))return mesaj('mE',EDITID?'Malzeme adı boş olamaz.':'Kod ve malzeme adı gerekli.',false);
+  var id=EDITID||kod.replace(/[\/\s]/g,'_');
+  if(!EDITID&&STOK.some(function(x){return x.id===id;}))return mesaj('mE','Bu kodla bir malzeme zaten var.',false);
+  if(STOK.some(function(x){return x.ad===ad&&x.id!==id;}))return mesaj('mE','Aynı adlı başka bir malzeme var.',false);
   try{
-    await updateDoc(doc(db,'items',EDITID),{ad:ad,birim:$('eBirim').value.trim()||'adet',raf:$('eRaf').value.trim(),min:min,miktar:mik,uyari:false});
-    eKapat();toast('Güncelleme başarılı: '+ad);
-  }catch(e){mesaj('mE','Güncellenemedi: '+e.message,false);}
+    if(EDITID)await updateDoc(doc(db,'items',id),{ad:ad,birim:birim,raf:raf,min:min,miktar:mik,uyari:false});
+    else await setDoc(doc(db,'items',id),{kod:kod,ad:ad,birim:birim,raf:raf,min:min,miktar:mik,uyari:false});
+    eKapat();toast((EDITID?'Güncelleme başarılı: ':'Malzeme eklendi: ')+ad);
+  }catch(e){mesaj('mE','Kaydedilemedi: '+e.message,false);}
 }
 function malzemeSil(){
   var m=STOK.filter(function(x){return x.id===EDITID;})[0];if(!m)return;
@@ -282,6 +288,6 @@ async function excelUygula(){
     }
     toast('Güncelleme başarılı: '+ny+' yeni, '+ng+' güncellendi');
     mesaj('m4d','Güncelleme başarılı. '+ny+' yeni malzeme eklendi, '+ng+' malzeme güncellendi.',true);
-    RAW=[];IMP=[];$('xOn').classList.add('hid');$('xAd').textContent='.xlsx veya .xls';
+    RAW=[];IMP=[];$('xOn').classList.add('hid');$('xPanel').classList.add('hid');$('xAd').textContent='.xlsx veya .xls';
   }catch(e){mesaj('m4d','Aktarılamadı: '+e.message,false);xSay();}
 }

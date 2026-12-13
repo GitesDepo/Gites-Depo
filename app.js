@@ -5,11 +5,13 @@ import{CONFIG,ADMIN}from"./firebase-config.js";
 const EP="@gites.depo",OK=/^[a-z0-9._-]{3,20}$/;
 const app=initializeApp(CONFIG),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache()});
 var STOK=[],MOVES=[],USERS=[],AYAR={},ME=null,ISLEM='Çıkış',FN=null,unsub=[];
+var ROLLER={admin:'Yönetici',teknisyen:'Teknisyen',tekniker:'Tekniker',ustabasi:'Ustabaşı',depo:'Depo Sorumlusu',personel:'Atölye Personeli',calisan:'Teknisyen'};
+function rolAd(r){return ROLLER[r]||r||'Teknisyen';}
 function $(i){return document.getElementById(i);}
 function norm(u){return String(u||'').trim().toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c');}
 function mesaj(id,t,ok){var m=$(id);m.className='msg '+(ok?'ok':'er');m.textContent=t;}
 function goster(id){['yuk','giris','app'].forEach(function(x){$(x).classList.toggle('hid',x!==id);});}
-var PG=[["Stok kaydı","Depodan aldığınız ya da getirdiğiniz malzemeyi kaydedin."],["Stok durumu","Tüm malzemelerin anlık miktarı."],["Hareketler","Son 15 stok hareketi."],["Malzemeler","Malzeme ekleyin, düzenleyin ya da Excel'den aktarın."],["Ayarlar","Çalışanlar ve uyarı ayarları."]];
+var PG=[["Stok kaydı","Depodan aldığınız ya da getirdiğiniz malzemeyi kaydedin."],["Stok durumu","Tüm malzemelerin anlık miktarı."],["Hareketler","Son 15 stok hareketi."],["Malzemeler","Malzeme ekleyin, düzenleyin ya da Excel'den aktarın."],["Ayarlar","Personel ve uyarı ayarları."]];
 function sekme(n){for(var i=1;i<=5;i++){$('s'+i).classList.toggle('hid',i!==n);$('t'+i).classList.toggle('on',i===n);}$('pgT').textContent=PG[n-1][0];$('pgS').textContent=PG[n-1][1];window.scrollTo(0,0);}
 function sor(b,t,y,fn){$('mB').textContent=b;$('mTxt').textContent=t;$('mY').textContent=y;FN=fn;$('modal').classList.add('on');}
 function mKapat(){$('modal').classList.remove('on');FN=null;}
@@ -54,15 +56,15 @@ function gecmisCiz(){
 }
 function kullaniciCiz(){
   $('uListe').innerHTML=USERS.map(function(u){
-    var b=u.id===ME.uid?'':'<button class="chip" style="cursor:pointer;color:var(--tx)" onclick="aktifDegis(\''+u.id+'\','+(!u.aktif)+')">'+(u.aktif?'Pasifleştir':'Aktifleştir')+'</button>';
-    return '<div class="row"><div class="top"><div class="n">'+esc(u.ad)+'<small>'+esc(u.kullanici)+' · '+(u.rol==='admin'?'Yönetici':'Çalışan')+(u.aktif?'':' · pasif')+'</small></div>'+b+'</div></div>';
+    var b=u.id===ME.uid?'':'<div style="display:flex;gap:6px"><button class="chip" style="cursor:pointer;color:var(--tx)" onclick="aktifDegis(\''+u.id+'\','+(!u.aktif)+')">'+(u.aktif?'Pasifleştir':'Aktifleştir')+'</button><button class="chip" style="cursor:pointer;color:var(--bad);border-color:rgba(248,113,113,.35)" onclick="kullaniciSil(\''+u.id+'\')">Sil</button></div>';
+    return '<div class="row"><div class="top"><div class="n">'+esc(u.ad)+'<small>'+esc(u.kullanici)+' · '+esc(rolAd(u.rol))+(u.aktif?'':' · pasif')+'</small></div>'+b+'</div></div>';
   }).join('');
 }
 function hata(e){console.error(e);}
 function basla(){
   goster('app');sekme(1);
   $('kim').classList.remove('hid');
-  $('kim').innerHTML='<i>'+esc(ME.ad.charAt(0).toUpperCase())+'</i><span><b>'+esc(ME.ad)+'</b>'+(ME.rol==='admin'?'Yönetici':'Çalışan')+'</span>';
+  $('kim').innerHTML='<i>'+esc(ME.ad.charAt(0).toUpperCase())+'</i><span><b>'+esc(ME.ad)+'</b>'+esc(rolAd(ME.rol))+'</span>';
   $('t4').classList.toggle('hid',ME.rol!=='admin');$('t5').classList.toggle('hid',ME.rol!=='admin');
   unsub.push(onSnapshot(query(collection(db,'items'),orderBy('ad')),function(s){
     STOK=s.docs.map(function(d){var x=d.data();return{id:d.id,kod:x.kod,ad:x.ad,birim:x.birim,raf:x.raf,mevcut:x.miktar,min:x.min,
@@ -136,7 +138,7 @@ async function ayarKaydet(){
 }
 function testUyari(){mesaj('m4a',wa('GİTES depo uyarı sistemi test mesajı.')?'Gönderildi. WhatsApp\'ı kontrol edin.':'Önce telefon ve anahtarı kaydedin.',true);}
 async function kullaniciEkle(){
-  var ad=$('uAd').value.trim(),k=norm($('uK').value),p=$('uS').value,rol=$('uR').value==='admin'?'admin':'calisan';
+  var ad=$('uAd').value.trim(),k=norm($('uK').value),p=$('uS').value,rol=ROLLER[$('uR').value]?$('uR').value:'teknisyen';
   if(!ad||!OK.test(k)||p.length<6)return mesaj('m4b','Ad, kullanıcı adı (3-20 karakter, a-z 0-9) ve en az 6 karakterli şifre gerekli.',false);
   var ikinci=initializeApp(CONFIG,'ek'+Date.now());
   try{
@@ -147,7 +149,13 @@ async function kullaniciEkle(){
   deleteApp(ikinci);
 }
 async function aktifDegis(id,v){try{await updateDoc(doc(db,'users',id),{aktif:v});}catch(e){alert('Hata: '+e.message);}}
-Object.assign(window,{sekme:sekme,islemSec:islemSec,art:art,malSecildi:malSecildi,listeCiz:listeCiz,gonder:gonder,mKapat:mKapat,mOnay:mOnay,girisYap:girisYap,cikisSor:cikisSor,ayarKaydet:ayarKaydet,testUyari:testUyari,kullaniciEkle:kullaniciEkle,aktifDegis:aktifDegis,malListe:malListe,duzenle:duzenle,duzenleKaydet:duzenleKaydet,eKapat:eKapat,malzemeSil:malzemeSil,xAc:xAc,excelSec:excelSec,onizlemeYenile:onizlemeYenile,tumSec:tumSec,rowSec:rowSec,excelUygula:excelUygula});
+function kullaniciSil(id){
+  var u=USERS.filter(function(x){return x.id===id;})[0];if(!u||u.id===ME.uid)return;
+  sor('Personeli sil',u.ad+' ('+u.kullanici+') silinsin mi? Uygulamaya erişimi hemen kapatılır.','Sil',async function(){
+    try{await deleteDoc(doc(db,'users',id));toast('Silindi: '+u.ad);}catch(e){toast('Silinemedi: '+e.message);}
+  });
+}
+Object.assign(window,{sekme:sekme,islemSec:islemSec,art:art,malSecildi:malSecildi,listeCiz:listeCiz,gonder:gonder,mKapat:mKapat,mOnay:mOnay,girisYap:girisYap,cikisSor:cikisSor,ayarKaydet:ayarKaydet,testUyari:testUyari,kullaniciEkle:kullaniciEkle,aktifDegis:aktifDegis,kullaniciSil:kullaniciSil,malListe:malListe,duzenle:duzenle,duzenleKaydet:duzenleKaydet,eKapat:eKapat,malzemeSil:malzemeSil,xAc:xAc,excelSec:excelSec,onizlemeYenile:onizlemeYenile,tumSec:tumSec,rowSec:rowSec,excelUygula:excelUygula});
 $('gs').addEventListener('keydown',function(e){if(e.key==='Enter')girisYap();});
 if(CONFIG.apiKey.indexOf('BURAYA')===0)$('yuk').innerHTML='<b>Kurulum eksik</b><br><br>firebase-config.js dosyasını Firebase bilgilerinizle doldurun.';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');

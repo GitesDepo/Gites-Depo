@@ -90,7 +90,13 @@ async function girisYap(){
   var u=norm($('gk').value),p=$('gs').value;
   if(!OK.test(u)||!p)return mesaj('gm','Kullanıcı adı ve şifreyi girin.',false);
   $('gm').className='msg';
-  try{await signInWithEmailAndPassword(auth,u+EP,p);}catch(e){mesaj('gm','Kullanıcı adı veya şifre hatalı.',false);}
+  try{await signInWithEmailAndPassword(auth,u+EP,p);}catch(e){
+    var c=String(e&&e.code||'');
+    var M={'auth/invalid-credential':'Kullanıcı adı veya şifre hatalı.','auth/wrong-password':'Kullanıcı adı veya şifre hatalı.','auth/user-not-found':'Bu kullanıcı adı kayıtlı değil.',
+      'auth/invalid-api-key':'firebase-config.js içindeki apiKey hatalı.','auth/api-key-not-valid.-please-pass-a-valid-api-key.':'firebase-config.js içindeki apiKey hatalı.',
+      'auth/operation-not-allowed':'Firebase\'de E-posta/Şifre girişi açık değil.','auth/unauthorized-domain':'Bu site adresi Firebase\'de yetkili alanlara eklenmemiş.',
+      'auth/network-request-failed':'İnternet bağlantısı yok.','auth/too-many-requests':'Çok fazla deneme. Biraz bekleyin.'};
+    mesaj('gm',(M[c]||'Giriş yapılamadı.')+(c?' ('+c+')':''),false);}
 }
 function cikisSor(){sor('Çıkış','Hesaptan çıkış yapılsın mı?','Çıkış yap',function(){signOut(auth);});}
 function gonder(){

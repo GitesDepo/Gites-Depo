@@ -7,5 +7,4 @@ export const CONFIG = {
   messagingSenderId: "779025675560",
   appId: "1:779025675560:web:ca64b57abbd5d7b1c0cc1d"
 };
-// İlk yönetici hesabının kullanıcı adı (Firebase'de yonetici@gites.depo olarak oluşturulur).
 export const ADMIN = "yonetici";

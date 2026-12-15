@@ -5,7 +5,7 @@ import{CONFIG,ADMIN}from"./firebase-config.js";
 try{if(localStorage.getItem('tema')==='light'){document.documentElement.classList.add('light');var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute('content','#ffffff');}}catch(e){}
 function temaDegis(){var acik=document.documentElement.classList.toggle('light');try{localStorage.setItem('tema',acik?'light':'dark');}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',acik?'#ffffff':'#000000');}
 const EP="@gites.depo",OK=/^[a-z0-9._-]{3,20}$/,PW=/^(?=.*[A-Z])(?=.*\d).{8,}$/;
-const ACILIS=Date.now(),MIN_SPLASH=2200;
+const ACILIS=Date.now(),MIN_SPLASH=2700;
 const app=initializeApp(CONFIG),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache()});
 var STOK=[],MOVES=[],USERS=[],AYAR={},ME=null,ISLEM='Çıkış',FN=null,DUZID=null,ACILIS_TMR=null,unsub=[];
 var ROLLER={admin:'Yönetici',teknisyen:'Teknisyen',tekniker:'Tekniker',ustabasi:'Ustabaşı',depo:'Depo Sorumlusu',personel:'Atölye Personeli',calisan:'Teknisyen'};

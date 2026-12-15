@@ -4,12 +4,36 @@
 <meta name="theme-color" content="#000000"><title>GİTES Endüstriyel · Stok Takip</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css">
+<style>
+#yuk{min-height:64vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+#yuk.hid{display:none!important}
+.g-loader{position:relative;width:94px;height:94px;display:flex;align-items:center;justify-content:center}
+.g-ring{position:absolute;inset:0;border-radius:27px;border:2.5px solid rgba(242,140,30,.14);border-top-color:#F28C1E;border-right-color:rgba(242,140,30,.5);animation:gSpin 1.1s cubic-bezier(.55,.15,.45,.85) infinite}
+.g-glow{position:absolute;inset:8px;border-radius:22px;background:radial-gradient(circle,rgba(242,140,30,.24) 0%,transparent 72%);animation:gGlow 2s ease-in-out infinite}
+.g-logo-box{position:relative;z-index:1;width:74px;height:74px;border-radius:21px;background:var(--card,#14171c);border:1px solid var(--bd,rgba(255,255,255,.08));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.32)}
+.g-logo-box img{width:46px;height:46px;object-fit:contain;animation:gPulse 2s ease-in-out infinite}
+.g-brand{font-size:12.5px;font-weight:700;letter-spacing:.18em;color:var(--mu,#8b949e);text-transform:uppercase;margin-top:2px}
+.g-bar{width:108px;height:3px;border-radius:99px;background:var(--bd,rgba(255,255,255,.1));overflow:hidden;position:relative}
+.g-bar i{position:absolute;inset:0;width:46%;border-radius:99px;background:linear-gradient(90deg,transparent,#F28C1E,transparent);animation:gSlide 1.25s ease-in-out infinite}
+@keyframes gSpin{to{transform:rotate(360deg)}}
+@keyframes gPulse{0%,100%{transform:scale(.93);opacity:.86}50%{transform:scale(1.06);opacity:1}}
+@keyframes gGlow{0%,100%{opacity:.4;transform:scale(.94)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes gSlide{0%{transform:translateX(-115%)}100%{transform:translateX(245%)}}
+</style></head><body>
 <div class="wrap">
 <header><div class="mark"><img src="g.png" alt="GİTES"></div>
 <div class="ttl"><small>GİTES Endüstriyel</small><b>Stok Takip</b></div>
 <div class="hdr-r"><div id="kim" class="hid" onclick="cikisSor()"></div><button id="temaBtn" class="tbtn" type="button" aria-label="Tema değiştir" onclick="temaDegis()"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button></div></header>
-<div id="yuk" class="spin"><div class="ring"></div>Yükleniyor...</div>
+<div id="yuk">
+  <div class="g-loader">
+    <div class="g-ring"></div>
+    <div class="g-glow"></div>
+    <div class="g-logo-box"><img src="g.png" alt="GİTES"></div>
+  </div>
+  <div class="g-brand">GİTES ENDÜSTRİYEL</div>
+  <div class="g-bar"><i></i></div>
+</div>
 <div id="giris" class="hid" style="margin-top:22px">
 <div class="pg"><h1>Giriş</h1><p>GİTES çalışanlarına özel depo uygulaması.</p></div>
 <div class="card"><label class="l">Kullanıcı adı</label><input id="gk" type="text" autocomplete="username" autocapitalize="none">

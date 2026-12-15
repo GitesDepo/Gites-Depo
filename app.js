@@ -5,14 +5,16 @@ import{CONFIG,ADMIN}from"./firebase-config.js";
 try{if(localStorage.getItem('tema')==='light'){document.documentElement.classList.add('light');var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute('content','#ffffff');}}catch(e){}
 function temaDegis(){var acik=document.documentElement.classList.toggle('light');try{localStorage.setItem('tema',acik?'light':'dark');}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',acik?'#ffffff':'#000000');}
 const EP="@gites.depo",OK=/^[a-z0-9._-]{3,20}$/,PW=/^(?=.*[A-Z])(?=.*\d).{8,}$/;
+const ACILIS=Date.now(),MIN_SPLASH=2200;
 const app=initializeApp(CONFIG),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache()});
-var STOK=[],MOVES=[],USERS=[],AYAR={},ME=null,ISLEM='Çıkış',FN=null,DUZID=null,unsub=[];
+var STOK=[],MOVES=[],USERS=[],AYAR={},ME=null,ISLEM='Çıkış',FN=null,DUZID=null,ACILIS_TMR=null,unsub=[];
 var ROLLER={admin:'Yönetici',teknisyen:'Teknisyen',tekniker:'Tekniker',ustabasi:'Ustabaşı',depo:'Depo Sorumlusu',personel:'Atölye Personeli',calisan:'Teknisyen'};
 function rolAd(r){return ROLLER[r]||r||'Teknisyen';}
 function $(i){return document.getElementById(i);}
 function norm(u){return String(u||'').trim().toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c');}
 function mesaj(id,t,ok){var m=$(id);m.className='msg '+(ok?'ok':'er');m.textContent=t;}
 function goster(id){['yuk','giris','app'].forEach(function(x){$(x).classList.toggle('hid',x!==id);});}
+function acilisGoster(fn){clearTimeout(ACILIS_TMR);var kalan=Math.max(0,MIN_SPLASH-(Date.now()-ACILIS));if(kalan>0)ACILIS_TMR=setTimeout(fn,kalan);else fn();}
 var PG=[["Stok kaydı","Depodan aldığınız ya da getirdiğiniz malzemeyi kaydedin."],["Stok durumu","Tüm malzemelerin anlık miktarı."],["Hareketler","Son 15 stok hareketi."],["Malzemeler","Malzeme ekleyin, düzenleyin ya da Excel'den aktarın."],["Parça rehberi","Malzemelerin teknik tanımları, ünite ve raf bilgileri."],["Ayarlar","Personel ve uyarı ayarları."]];
 function sekme(n){for(var i=1;i<=6;i++){$('s'+i).classList.toggle('hid',i!==n);$('t'+i).classList.toggle('on',i===n);}$('pgT').textContent=PG[n-1][0];$('pgS').textContent=(n===3&&ME&&ME.rol==='admin')?'Tüm stok hareketleri.':PG[n-1][1];window.scrollTo(0,0);}
 function sor(b,t,y,fn){$('mB').textContent=b;$('mTxt').textContent=t;$('mY').textContent=y;FN=fn;$('modal').classList.add('on');}
@@ -128,9 +130,6 @@ function kullaniciCiz(){
 }
 function hata(e){console.error(e);}
 function basla(){
-  goster('app');sekme(1);
-  $('kim').classList.remove('hid');
-  $('kim').innerHTML='<i>'+esc(ME.ad.charAt(0).toUpperCase())+'</i><span><b>'+esc(ME.ad)+'</b>'+esc(rolAd(ME.rol))+'</span>';
   $('t4').classList.toggle('hid',ME.rol!=='admin');$('t6').classList.toggle('hid',ME.rol!=='admin');
   unsub.push(onSnapshot(query(collection(db,'items'),orderBy('ad')),function(s){
     STOK=s.docs.map(function(d){var x=d.data();return{id:d.id,kod:x.kod||'',ad:x.ad||'',unite:x.unite||'',aciklama:x.aciklama||'',birim:x.birim||'adet',raf:x.raf||'',mevcut:x.miktar,min:x.min,
@@ -142,10 +141,16 @@ function basla(){
     unsub.push(onSnapshot(doc(db,'config','uyari'),function(s){AYAR=s.exists()?s.data():{};$('aTel').value=AYAR.telefon||'';$('aKey').value=AYAR.apikey||'';},hata));
     unsub.push(onSnapshot(collection(db,'users'),function(s){USERS=s.docs.map(function(d){return Object.assign({id:d.id},d.data());});kullaniciCiz();},hata));
   }
+  acilisGoster(function(){
+    if(!ME)return;
+    goster('app');sekme(1);
+    $('kim').classList.remove('hid');
+    $('kim').innerHTML='<i>'+esc(ME.ad.charAt(0).toUpperCase())+'</i><span><b>'+esc(ME.ad)+'</b>'+esc(rolAd(ME.rol))+'</span>';
+  });
 }
 onAuthStateChanged(auth,async function(u){
   unsub.forEach(function(f){f();});unsub=[];ME=null;
-  if(!u){goster('giris');$('kim').classList.add('hid');return;}
+  if(!u){acilisGoster(function(){if(!ME){goster('giris');$('kim').classList.add('hid');}});return;}
   var s=null;try{s=await getDoc(doc(db,'users',u.uid));}catch(e){}
   if(s&&s.exists()&&s.data().aktif){ME=Object.assign({uid:u.uid},s.data());basla();return;}
   if(u.email===ADMIN+EP&&!(s&&s.exists())){

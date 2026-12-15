@@ -62,7 +62,7 @@ function rehberCiz(){
     if(u&&m.unite!==u)return;
     if(q&&(m.ad+' '+m.kod+' '+m.aciklama+' '+m.unite+' '+m.raf).toLowerCase().indexOf(q)<0)return;
     var tanim=m.aciklama?'<div style="margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--tx)">'+esc(m.aciklama)+'</div>':'<div style="margin-top:6px;font-size:13.5px;color:var(--mu)">Teknik tanım eklenmemiş.</div>';
-    h+='<div class="row"><div class="top"><div class="n">'+esc(m.ad)+'<small>'+esc(m.kod)+(m.unite?' · '+esc(m.unite):'')+(m.raf?' · Raf '+esc(m.raf):'')+'</small></div><div class="q">'+m.mevcut+' '+esc(m.birim)+'</div></div>'+tanim+'</div>';
+    h+='<div class="row"><div class="top"><div class="n">'+esc(m.ad)+'<small>'+esc(m.kod)+(m.unite?' · '+esc(m.unite):'')+(m.raf?' · Raf '+esc(m.raf):'')+'</small></div></div>'+tanim+'</div>';
   });
   el.innerHTML=h||'<div style="color:var(--mu)">Aramanızla eşleşen malzeme bulunamadı.</div>';
 }

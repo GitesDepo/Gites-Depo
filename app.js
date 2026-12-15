@@ -14,7 +14,7 @@ function norm(u){return String(u||'').trim().toLocaleLowerCase('tr').replace(/ı
 function mesaj(id,t,ok){var m=$(id);m.className='msg '+(ok?'ok':'er');m.textContent=t;}
 function goster(id){['yuk','giris','app'].forEach(function(x){$(x).classList.toggle('hid',x!==id);});}
 var PG=[["Stok kaydı","Depodan aldığınız ya da getirdiğiniz malzemeyi kaydedin."],["Stok durumu","Tüm malzemelerin anlık miktarı."],["Hareketler","Son 15 stok hareketi."],["Malzemeler","Malzeme ekleyin, düzenleyin ya da Excel'den aktarın."],["Ayarlar","Personel ve uyarı ayarları."]];
-function sekme(n){for(var i=1;i<=5;i++){$('s'+i).classList.toggle('hid',i!==n);$('t'+i).classList.toggle('on',i===n);}$('pgT').textContent=PG[n-1][0];$('pgS').textContent=PG[n-1][1];window.scrollTo(0,0);}
+function sekme(n){for(var i=1;i<=5;i++){$('s'+i).classList.toggle('hid',i!==n);$('t'+i).classList.toggle('on',i===n);}$('pgT').textContent=PG[n-1][0];$('pgS').textContent=(n===3&&ME&&ME.rol==='admin')?'Tüm stok hareketleri.':PG[n-1][1];window.scrollTo(0,0);}
 function sor(b,t,y,fn){$('mB').textContent=b;$('mTxt').textContent=t;$('mY').textContent=y;FN=fn;$('modal').classList.add('on');}
 function mKapat(){$('modal').classList.remove('on');FN=null;}
 function mOnay(){var f=FN;mKapat();if(f)f();}
@@ -72,7 +72,8 @@ function basla(){
     STOK=s.docs.map(function(d){var x=d.data();return{id:d.id,kod:x.kod,ad:x.ad,birim:x.birim,raf:x.raf,mevcut:x.miktar,min:x.min,
       durum:x.miktar<=0?'STOK BİTTİ':(x.miktar<=x.min?'SİPARİŞ VER':'Yeterli')};});
     doldur();malListe();},hata));
-  unsub.push(onSnapshot(query(collection(db,'moves'),orderBy('zaman','desc'),limit(15)),function(s){MOVES=s.docs.map(function(d){return d.data();});gecmisCiz();},hata));
+  var mq=ME.rol==='admin'?query(collection(db,'moves'),orderBy('zaman','desc')):query(collection(db,'moves'),orderBy('zaman','desc'),limit(15));
+  unsub.push(onSnapshot(mq,function(s){MOVES=s.docs.map(function(d){return d.data();});gecmisCiz();},hata));
   unsub.push(onSnapshot(doc(db,'config','uyari'),function(s){AYAR=s.exists()?s.data():{};$('aTel').value=AYAR.telefon||'';$('aKey').value=AYAR.apikey||'';},hata));
   if(ME.rol==='admin')unsub.push(onSnapshot(collection(db,'users'),function(s){USERS=s.docs.map(function(d){return Object.assign({id:d.id},d.data());});kullaniciCiz();},hata));
 }

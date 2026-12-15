@@ -21,7 +21,8 @@
 <button id="t2" onclick="sekme(2)"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Stok</button>
 <button id="t3" onclick="sekme(3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Geçmiş</button>
 <button id="t4" class="hid" onclick="sekme(4)"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Malzeme</button>
-<button id="t5" class="hid" onclick="sekme(5)"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ayarlar</button></div>
+<button id="t5" onclick="sekme(5)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Rehber</button>
+<button id="t6" class="hid" onclick="sekme(6)"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ayarlar</button></div>
 <div class="pg"><h1 id="pgT">Stok kaydı</h1><p id="pgS">Depodan aldığınız ya da getirdiğiniz malzemeyi kaydedin.</p></div>
 <section id="s1"><div class="card">
 <label class="l">İşlem</label>
@@ -41,7 +42,7 @@
 <div class="acts"><button class="go" onclick="duzenle()">+ Yeni malzeme</button><button class="go sec" onclick="xAc()">Excel'den aktar</button></div>
 <div id="m4d" class="msg" style="margin:-4px 0 14px"></div>
 <div id="xPanel" class="card hid"><label class="l">Excel'den içe aktar</label>
-<p class="hint">Excel dosyanızı seçin, sistem malzemeleri okuyup önizleme göstersin. Aktarmadan önce istediğiniz malzemeleri işaretleyebilirsiniz. Sütunlar: Kod, Malzeme Adı, Birim, Raf Yeri, Stok, Minimum.</p>
+<p class="hint">Excel dosyanızı seçin, sistem malzemeleri okuyup önizleme göstersin. Aktarmadan önce istediğiniz malzemeleri işaretleyebilirsiniz. Sütunlar: Kod, Malzeme Adı, Ünite, Açıklama, Birim, Raf Yeri, Stok, Minimum.</p>
 <label class="drop" for="xFile"><b>Excel dosyası seç</b><span id="xAd">.xlsx veya .xls</span></label>
 <input id="xFile" type="file" accept=".xlsx,.xls" class="hid" onchange="excelSec(this)">
 <div id="xOn" class="hid"><div id="xOzet" class="chips"></div>
@@ -50,12 +51,16 @@
 <div id="xListe" style="margin-top:8px"></div><button id="xBtn" class="go" onclick="excelUygula()">Seçilenleri aktar</button></div></div>
 <div class="card"><input id="mAra" type="text" placeholder="Malzeme ara..." oninput="malListe()"><div id="mListe" style="margin-top:6px"></div></div></section>
 <section id="s5" class="hid">
+<div class="card"><input id="rehberAra" type="text" placeholder="Parça adı, kodu veya teknik tanım ara..." oninput="rehberCiz()">
+<select id="rehberUnite" class="gap" onchange="rehberCiz()"><option value="">Tüm üniteler</option></select></div>
+<div class="card" id="rehberListe"></div></section>
+<section id="s6" class="hid">
 <div class="card"><label class="l">WhatsApp uyarısı (CallMeBot)</label>
 <input id="aTel" type="text" inputmode="tel" placeholder="Telefon, ülke kodlu: 905xxxxxxxxx"><input id="aKey" class="gap" type="text" placeholder="CallMeBot API anahtarı">
 <button class="go" onclick="ayarKaydet()">Kaydet</button><button class="go sec" onclick="testUyari()" style="margin-top:10px">Test mesajı gönder</button><div id="m4a" class="msg"></div></div>
 <div class="card"><label class="l">Personel ekle</label>
 <input id="uAd" type="text" placeholder="Ad Soyad"><input id="uK" class="gap" type="text" placeholder="Kullanıcı adı (a-z, 0-9)" autocapitalize="none">
-<input id="uS" class="gap" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="new-password">
+<input id="uS" class="gap" type="password" placeholder="En az 8 karakter, 1 büyük harf, 1 rakam" autocomplete="new-password">
 <select id="uR" class="gap"><option value="teknisyen">Teknisyen</option><option value="tekniker">Tekniker</option><option value="ustabasi">Ustabaşı</option><option value="depo">Depo Sorumlusu</option><option value="personel">Atölye Personeli</option><option value="admin">Yönetici</option></select>
 <button class="go" onclick="kullaniciEkle()">Ekle</button><div id="m4b" class="msg"></div><div id="uListe" style="margin-top:12px"></div></div></section>
 </div></div>
@@ -63,6 +68,8 @@
 <div id="eModal" class="ov"><div class="sheet"><h3 id="eT">Malzemeyi düzenle</h3>
 <label class="l">Kod</label><input id="eKod" type="text">
 <label class="l">Malzeme adı</label><input id="eAd" type="text">
+<label class="l">Ünite / Grup</label><input id="eUnite" type="text" placeholder="Örn: Kazan (Boiler)">
+<label class="l">Teknik açıklama / Tanım</label><input id="eAciklama" type="text" placeholder="Örn: 220-240V AC 2750W 304 Rezistans">
 <label class="l">Birim</label><input id="eBirim" type="text">
 <label class="l">Raf yeri</label><input id="eRaf" type="text">
 <label class="l">Minimum stok</label><input id="eMin" type="number" inputmode="decimal" step="any">

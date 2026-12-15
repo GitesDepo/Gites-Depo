@@ -65,6 +65,13 @@
 <button class="go" onclick="kullaniciEkle()">Ekle</button><div id="m4b" class="msg"></div><div id="uListe" style="margin-top:12px"></div></div></section>
 </div></div>
 <div id="modal" class="ov"><div class="sheet"><h3 id="mB">Onayla</h3><p id="mTxt"></p><div class="bt"><button onclick="mKapat()">Vazgeç</button><button id="mY" class="y" onclick="mOnay()">Kaydet</button></div></div></div>
+<div id="dModal" class="ov"><div class="sheet"><h3>Hatalı kaydı düzelt</h3><p id="dBilgi"></p>
+<label class="l">Olması gereken doğru miktar (0 = tamamen geri al)</label>
+<div style="display:flex;gap:8px;align-items:center"><input id="dMik" type="number" inputmode="decimal" min="0" step="any"><button type="button" class="chip" style="cursor:pointer;color:var(--tx);white-space:nowrap;padding:12px" onclick="duzeltSifirla()">Tamamen geri al</button></div>
+<label class="l">Düzeltme nedeni (isteğe bağlı)</label>
+<input id="dNot" type="text" placeholder="Örn: Yanlış adet girildi">
+<div id="mD" class="msg"></div>
+<div class="bt" style="margin-top:18px"><button onclick="dKapat()">Vazgeç</button><button id="dBtn" class="y" onclick="duzeltKaydet()">Düzeltmeyi kaydet</button></div></div></div>
 <div id="eModal" class="ov"><div class="sheet"><h3 id="eT">Malzemeyi düzenle</h3>
 <label class="l">Kod</label><input id="eKod" type="text">
 <label class="l">Malzeme adı</label><input id="eAd" type="text">

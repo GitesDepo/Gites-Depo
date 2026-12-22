@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <g fill="#FFFFFF">
+    
+    <path d="M19 6 H81 A11 11 0 0 1 92 17 V52 L50 94 H20 L71 43 V27 H28 V57 H42 L22 77 H19 A11 11 0 0 1 8 66 V17 A11 11 0 0 1 19 6 Z" />
+    
+    <polygon points="45.2,57 47.9,57 27.9,77 25.2,77" />
+    
+    <polygon points="57.1,51 59.8,51 33.8,77 31.1,77" />
+  </g>
+</svg>

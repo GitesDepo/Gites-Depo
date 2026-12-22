@@ -1,84 +1,117 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GİTES İkon Üretici</title>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000"><title>GİTES Endüstriyel · Stok Takip</title>
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" type="image/svg+xml" href="g.svg?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
-  body{margin:0;padding:24px;font-family:system-ui,-apple-system,sans-serif;background:#0d1014;color:#f3f4f6;text-align:center}
-  h1{font-size:20px;margin:0 0 6px}
-  p{color:#9ca3af;font-size:14px;margin:0 0 20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;max-width:820px;margin:0 auto 22px}
-  .card{background:#161b22;border:1px solid #2b313a;border-radius:16px;padding:16px}
-  canvas{width:110px;height:110px;border-radius:18px;border:1px solid #30363d;background:repeating-conic-gradient(#1f242c 0% 25%,#29303a 0% 50%) 50%/16px 16px}
-  .meta{font-size:13px;font-weight:700;margin:10px 0 4px}
-  .sub{font-size:12px;color:#9ca3af;margin-bottom:10px}
-  button{background:#F28C1E;color:#000;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
-  button.all{padding:12px 26px;font-size:15px}
-</style>
-</head>
-<body>
-<h1>GİTES Vektör İkon Üretici</h1>
-<p>Çizgi boşlukları eşitlenmiş yeni vektör <b>g</b> logosundan 4 net PNG dosyasını indirip GitHub ana dizinine yükleyin.</p>
-<div class="grid" id="grid"></div>
-<button class="all" onclick="hepsiniIndir()">4 Dosyayı Birden İndir</button>
-<script>
-const P_BODY = new Path2D("M19 6 H81 A11 11 0 0 1 92 17 V52 L50 94 H20 L71 43 V27 H28 V57 H42 L22 77 H19 A11 11 0 0 1 8 66 V17 A11 11 0 0 1 19 6 Z");
-const P_S1   = new Path2D("M45.2 57 L47.9 57 L27.9 77 L25.2 77 Z");
-const P_S2   = new Path2D("M57.1 51 L59.8 51 L33.8 77 L31.1 77 Z");
-
-const SPECS = [
-  { name: "g.png", size: 512, pad: 0.04, bg: null, note: "512×512 · Şeffaf" },
-  { name: "icon-192.png", size: 192, pad: 0.16, bg: "#0D1014", note: "192×192 · Android/PWA" },
-  { name: "icon-512.png", size: 512, pad: 0.16, bg: "#0D1014", note: "512×512 · PWA Büyük" },
-  { name: "apple-touch-icon.png", size: 180, pad: 0.16, bg: "#0D1014", note: "180×180 · iPhone" }
-];
-
-const canvases = [];
-const grid = document.getElementById("grid");
-
-SPECS.forEach((s, i) => {
-  const c = document.createElement("canvas");
-  c.width = s.size;
-  c.height = s.size;
-  const ctx = c.getContext("2d");
-  if (s.bg) {
-    ctx.fillStyle = s.bg;
-    ctx.fillRect(0, 0, s.size, s.size);
-    const grd = ctx.createRadialGradient(s.size/2, s.size/2, s.size*0.05, s.size/2, s.size/2, s.size*0.55);
-    grd.addColorStop(0, "rgba(242,140,30,0.14)");
-    grd.addColorStop(1, "rgba(242,140,30,0)");
-    ctx.fillStyle = grd;
-    ctx.fillRect(0, 0, s.size, s.size);
-  }
-  const box = s.size * (1 - 2 * s.pad);
-  const off = (s.size - box) / 2;
-  ctx.save();
-  ctx.translate(off, off);
-  ctx.scale(box / 100, box / 100);
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fill(P_BODY);
-  ctx.fill(P_S1);
-  ctx.fill(P_S2);
-  ctx.restore();
-  canvases.push(c);
-
-  const card = document.createElement("div");
-  card.className = "card";
-  card.appendChild(c);
-  card.insertAdjacentHTML("beforeend", `<div class="meta">${s.name}</div><div class="sub">${s.note}</div><button onclick="indir(${i})">İndir</button>`);
-  grid.appendChild(card);
-});
-
-function indir(i) {
-  const a = document.createElement("a");
-  a.download = SPECS[i].name;
-  a.href = canvases[i].toDataURL("image/png");
-  a.click();
-}
-function hepsiniIndir() {
-  SPECS.forEach((_, i) => setTimeout(() => indir(i), i * 350));
-}
-</script>
-</body>
-</html>
+.mark img{width:76%!important;height:76%!important;object-fit:contain;display:block}
+#yuk{min-height:64vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+#yuk.hid{display:none!important}
+.g-loader{position:relative;width:106px;height:106px;display:flex;align-items:center;justify-content:center}
+.g-ring{position:absolute;inset:0;border-radius:30px;border:2.5px solid rgba(242,140,30,.14);border-top-color:#F28C1E;border-right-color:rgba(242,140,30,.5);animation:gSpin 1.1s cubic-bezier(.55,.15,.45,.85) infinite}
+.g-glow{position:absolute;inset:8px;border-radius:24px;background:radial-gradient(circle,rgba(242,140,30,.24) 0%,transparent 72%);animation:gGlow 2s ease-in-out infinite}
+.g-logo-box{position:relative;z-index:1;width:84px;height:84px;border-radius:23px;background:var(--card,#14171c);border:1px solid var(--bd,rgba(255,255,255,.08));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.32)}
+.g-logo-box img{width:58px;height:58px;object-fit:contain;animation:gPulse 2s ease-in-out infinite}
+html.light .g-logo-box img{filter:invert(1)}
+.g-brand{font-size:12.5px;font-weight:700;letter-spacing:.18em;color:var(--mu,#8b949e);text-transform:uppercase;margin-top:2px}
+.g-bar{width:112px;height:3px;border-radius:99px;background:var(--bd,rgba(255,255,255,.1));overflow:hidden;position:relative}
+.g-bar i{position:absolute;inset:0;width:46%;border-radius:99px;background:linear-gradient(90deg,transparent,#F28C1E,transparent);animation:gSlide 1.25s ease-in-out infinite}
+@keyframes gSpin{to{transform:rotate(360deg)}}
+@keyframes gPulse{0%,100%{transform:scale(.94);opacity:.9}50%{transform:scale(1.05);opacity:1}}
+@keyframes gGlow{0%,100%{opacity:.4;transform:scale(.94)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes gSlide{0%{transform:translateX(-115%)}100%{transform:translateX(245%)}}
+</style></head><body>
+<div class="wrap">
+<header><div class="mark"><img src="g.svg?v=2" alt="GİTES"></div>
+<div class="ttl"><small>GİTES Endüstriyel</small><b>Stok Takip</b></div>
+<div class="hdr-r"><div id="kim" class="hid" onclick="cikisSor()"></div><button id="temaBtn" class="tbtn" type="button" aria-label="Tema değiştir" onclick="temaDegis()"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button></div></header>
+<div id="yuk">
+  <div class="g-loader">
+    <div class="g-ring"></div>
+    <div class="g-glow"></div>
+    <div class="g-logo-box"><img src="g.svg?v=2" alt="GİTES"></div>
+  </div>
+  <div class="g-brand">GİTES ENDÜSTRİYEL</div>
+  <div class="g-bar"><i></i></div>
+</div>
+<div id="giris" class="hid" style="margin-top:22px">
+<div class="pg"><h1>Giriş</h1><p>GİTES çalışanlarına özel depo uygulaması.</p></div>
+<div class="card"><label class="l">Kullanıcı adı</label><input id="gk" type="text" autocomplete="username" autocapitalize="none">
+<label class="l">Şifre</label><input id="gs" type="password" autocomplete="current-password">
+<button class="go" onclick="girisYap()">Giriş yap</button><div id="gm" class="msg"></div></div></div>
+<div id="app" class="hid">
+<div class="tabs">
+<button id="t1" class="on" onclick="sekme(1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Kayıt</button>
+<button id="t2" onclick="sekme(2)"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Stok</button>
+<button id="t3" onclick="sekme(3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Geçmiş</button>
+<button id="t4" class="hid" onclick="sekme(4)"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Malzeme</button>
+<button id="t5" onclick="sekme(5)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Rehber</button>
+<button id="t6" class="hid" onclick="sekme(6)"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ayarlar</button></div>
+<div class="pg"><h1 id="pgT">Stok kaydı</h1><p id="pgS">Depodan aldığınız ya da getirdiğiniz malzemeyi kaydedin.</p></div>
+<section id="s1"><div class="card">
+<label class="l">İşlem</label>
+<div class="seg"><button id="bC" class="cik on" onclick="islemSec('Çıkış')">Çıkış · aldım</button><button id="bG" class="gir" onclick="islemSec('Giriş')">Giriş · getirdim</button></div>
+<label class="l">Malzeme</label><select id="mal" onchange="malSecildi()"></select>
+<div id="info" class="info"></div>
+<label class="l">Miktar</label>
+<div class="qty"><button onclick="art(-1)">−</button><input id="mik" type="number" inputmode="decimal" min="0" step="any" value="1"><button onclick="art(1)">+</button></div>
+<button id="kay" class="go" onclick="gonder()">Kaydet</button><div id="msg" class="msg"></div></div></section>
+<section id="s2" class="hid">
+<div class="stats"><div class="stat"><b id="sT">0</b><span>Toplam kalem</span></div><div class="stat"><b id="sA" style="color:var(--warn)">0</b><span>Azalan</span></div><div class="stat"><b id="sB" style="color:var(--bad)">0</b><span>Biten</span></div></div>
+<div class="card"><input id="ara" type="text" placeholder="Malzeme adı veya kodu ara..." oninput="listeCiz()">
+<label class="filt"><input id="az" class="sw" type="checkbox" onchange="listeCiz()">Sadece azalanları göster</label></div>
+<div class="card" id="liste"></div></section>
+<section id="s3" class="hid"><div class="card" id="gecmis"></div></section>
+<section id="s4" class="hid">
+<div class="acts"><button class="go" onclick="duzenle()">+ Yeni malzeme</button><button class="go sec" onclick="xAc()">Excel'den aktar</button></div>
+<div id="m4d" class="msg" style="margin:-4px 0 14px"></div>
+<div id="xPanel" class="card hid"><label class="l">Excel'den içe aktar</label>
+<p class="hint">Excel dosyanızı seçin, sistem malzemeleri okuyup önizleme göstersin. Aktarmadan önce istediğiniz malzemeleri işaretleyebilirsiniz. Sütunlar: Kod, Malzeme Adı, Ünite, Açıklama, Birim, Raf Yeri, Stok, Minimum.</p>
+<label class="drop" for="xFile"><b>Excel dosyası seç</b><span id="xAd">.xlsx veya .xls</span></label>
+<input id="xFile" type="file" accept=".xlsx,.xls" class="hid" onchange="excelSec(this)">
+<div id="xOn" class="hid"><div id="xOzet" class="chips"></div>
+<label class="chk"><input id="xMik" type="checkbox" onchange="onizlemeYenile()">Stok miktarlarını da Excel'deki değerle güncelle</label>
+<label class="chk"><input id="xTum" type="checkbox" checked onchange="tumSec(this.checked)">Tümünü seç</label>
+<div id="xListe" style="margin-top:8px"></div><button id="xBtn" class="go" onclick="excelUygula()">Seçilenleri aktar</button></div></div>
+<div class="card"><input id="mAra" type="text" placeholder="Malzeme ara..." oninput="malListe()"><div id="mListe" style="margin-top:6px"></div></div></section>
+<section id="s5" class="hid">
+<div class="card"><input id="rehberAra" type="text" placeholder="Parça adı, kodu veya teknik tanım ara..." oninput="rehberCiz()">
+<select id="rehberUnite" class="gap" onchange="rehberCiz()"><option value="">Tüm üniteler</option></select></div>
+<div class="card" id="rehberListe"></div></section>
+<section id="s6" class="hid">
+<div class="card"><label class="l">WhatsApp uyarısı (CallMeBot)</label>
+<input id="aTel" type="text" inputmode="tel" placeholder="Telefon, ülke kodlu: 905xxxxxxxxx"><input id="aKey" class="gap" type="text" placeholder="CallMeBot API anahtarı">
+<button class="go" onclick="ayarKaydet()">Kaydet</button><button class="go sec" onclick="testUyari()" style="margin-top:10px">Test mesajı gönder</button><div id="m4a" class="msg"></div></div>
+<div class="card"><label class="l">Personel ekle</label>
+<input id="uAd" type="text" placeholder="Ad Soyad"><input id="uK" class="gap" type="text" placeholder="Kullanıcı adı (a-z, 0-9)" autocapitalize="none">
+<input id="uS" class="gap" type="password" placeholder="En az 8 karakter, 1 büyük harf, 1 rakam" autocomplete="new-password">
+<select id="uR" class="gap"><option value="teknisyen">Teknisyen</option><option value="tekniker">Tekniker</option><option value="ustabasi">Ustabaşı</option><option value="depo">Depo Sorumlusu</option><option value="personel">Atölye Personeli</option><option value="admin">Yönetici</option></select>
+<button class="go" onclick="kullaniciEkle()">Ekle</button><div id="m4b" class="msg"></div><div id="uListe" style="margin-top:12px"></div></div></section>
+</div></div>
+<div id="modal" class="ov"><div class="sheet"><h3 id="mB">Onayla</h3><p id="mTxt"></p><div class="bt"><button onclick="mKapat()">Vazgeç</button><button id="mY" class="y" onclick="mOnay()">Kaydet</button></div></div></div>
+<div id="dModal" class="ov"><div class="sheet"><h3>Hatalı kaydı düzelt</h3><p id="dBilgi"></p>
+<label class="l">Olması gereken doğru miktar (0 = tamamen geri al)</label>
+<div style="display:flex;gap:8px;align-items:center"><input id="dMik" type="number" inputmode="decimal" min="0" step="any"><button type="button" class="chip" style="cursor:pointer;color:var(--tx);white-space:nowrap;padding:12px" onclick="duzeltSifirla()">Tamamen geri al</button></div>
+<label class="l">Düzeltme nedeni (isteğe bağlı)</label>
+<input id="dNot" type="text" placeholder="Örn: Yanlış adet girildi">
+<div id="mD" class="msg"></div>
+<div class="bt" style="margin-top:18px"><button onclick="dKapat()">Vazgeç</button><button id="dBtn" class="y" onclick="duzeltKaydet()">Düzeltmeyi kaydet</button></div></div></div>
+<div id="eModal" class="ov"><div class="sheet"><h3 id="eT">Malzemeyi düzenle</h3>
+<label class="l">Kod</label><input id="eKod" type="text">
+<label class="l">Malzeme adı</label><input id="eAd" type="text">
+<label class="l">Ünite / Grup</label><input id="eUnite" type="text" placeholder="Örn: Kazan (Boiler)">
+<label class="l">Teknik açıklama / Tanım</label><input id="eAciklama" type="text" placeholder="Örn: 220-240V AC 2750W 304 Rezistans">
+<label class="l">Birim</label><input id="eBirim" type="text">
+<label class="l">Raf yeri</label><input id="eRaf" type="text">
+<label class="l">Minimum stok</label><input id="eMin" type="number" inputmode="decimal" step="any">
+<label class="l">Mevcut stok (sayım düzeltmesi)</label><input id="eMik" type="number" inputmode="decimal" step="any">
+<div id="mE" class="msg"></div>
+<div class="bt" style="margin-top:18px"><button onclick="eKapat()">Vazgeç</button><button class="y" onclick="duzenleKaydet()">Kaydet</button></div>
+<button id="eSil" class="del" onclick="malzemeSil()">Malzemeyi sil</button></div></div>
+<div id="toast"></div>
+<script type="module" src="app.js"></script></body></html>

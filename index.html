@@ -50,24 +50,24 @@ html:not(.light) .g-stage{
   display:block;
 }
 
-/* Ana lacivert g harfi: yumuşak büyüyüp küçülme */
+
 .g-body{
   transform-box:fill-box;
   transform-origin:50% 50%;
   animation:gBreath 2.1s cubic-bezier(.42,0,.22,1) infinite;
 }
 
-/* 1. turuncu çapraz çizgi: 45° dışarı çıkıp geri gelme */
+
 .g-stripe-1{
   animation:gStripeOut1 2.1s cubic-bezier(.4,0,.2,1) infinite;
 }
 
-/* 2. turuncu çapraz çizgi: biraz gecikmeli 45° dışarı çıkıp geri gelme */
+
 .g-stripe-2{
   animation:gStripeOut2 2.1s cubic-bezier(.4,0,.2,1) infinite;
 }
 
-/* Çapraz Light Sweep (Işık geçişi) */
+
 .g-sweep{
   position:absolute;
   top:-40%;
@@ -229,7 +229,7 @@ html:not(.light) .g-stage{
 <label class="l">Birim</label><input id="eBirim" type="text">
 <label class="l">Raf yeri</label><input id="eRaf" type="text">
 <label class="l">Minimum stok</label><input id="eMin" type="number" inputmode="decimal" step="any">
-<label class="l">Mevcut stok (sayım düzeltmesi)</label><input id="eMik" type="number" inputmode="decimal" step="any">
+<label class="l">Mevcut stok </label><input id="eMik" type="number" inputmode="decimal" step="any">
 <div id="mE" class="msg"></div>
 <div class="bt" style="margin-top:18px"><button onclick="eKapat()">Vazgeç</button><button class="y" onclick="duzenleKaydet()">Kaydet</button></div>
 <button id="eSil" class="del" onclick="malzemeSil()">Malzemeyi sil</button></div></div>

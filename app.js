@@ -252,7 +252,7 @@ Object.assign(window,{temaDegis:temaDegis,sekme:sekme,islemSec:islemSec,art:art,
 if(CONFIG.apiKey.indexOf('BURAYA')===0)$('yuk').innerHTML='<b>Kurulum eksik</b><br><br>firebase-config.js dosyasını Firebase bilgilerinizle doldurun.';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=5');
 
-/* ---- Yönetim: düzenleme ve Excel içe aktarma ---- */
+
 var IMP=[],RAW=[],EDITID=null,tt=null;
 var AL={kod:['kod','stokkodu','malzemekodu'],ad:['malzemeadi','malzeme','ad','urunadi','urun'],unite:['unite','grup','kategori','bolum'],aciklama:['aciklama','tanim','detay','ozellik','aciklamasi'],birim:['birim'],raf:['rafyeri','raf','konum'],miktar:['mevcutstok','stok','mevcut','miktar','baslangicstogu','adet'],min:['minimumstok','minimum','minstok','min','kritikstok']};
 function num(x){return Number(String(x==null?'':x).replace(',','.'))||0;}
@@ -395,7 +395,7 @@ async function excelUygula(){
 }
 
 
-/* ---- Kayıt: Excel / PDF Listeden Toplu Stok Düşümü ---- */
+
 var P_ROWS=[],P_HASH='',P_HASH_KEY='gites_toplu_dusum_hash_v1',PDFJS_PROM=null,PDFJS_WORKER_BLOB=null;
 var PDFJS_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 var PDFJS_WORKER_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';

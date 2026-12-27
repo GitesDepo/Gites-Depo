@@ -1,4 +1,4 @@
-// Firebase konsolundaki "firebaseConfig" bilgilerinizi buraya yapıştırın.
+
 export const CONFIG = {
   apiKey: "AIzaSyBcX4lzk00GmBymBcKnBpnzyhv-PfGHtms",
   authDomain: "gites-depo-tekip-sistemi.firebaseapp.com",

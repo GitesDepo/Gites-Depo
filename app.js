@@ -2,8 +2,11 @@ import{initializeApp,deleteApp}from"https://www.gstatic.com/firebasejs/10.12.2/f
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{initializeFirestore,persistentLocalCache,collection,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,orderBy,limit,runTransaction,serverTimestamp,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import{CONFIG,ADMIN}from"./firebase-config.js";
-try{localStorage.removeItem('tema');}catch(e){}document.documentElement.classList.add('light');var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.setAttribute('content','#FFFFFF');
-function temaDegis(){var acik=document.documentElement.classList.toggle('light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',acik?'#ffffff':'#000000');var sw=$('upTema');if(sw)sw.checked=acik;}
+var TEMA_AY='M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z';
+var TEMA_GUNES='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+function temaUygula(acik){document.documentElement.classList.toggle('light',acik);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',acik?'#FFFFFF':'#000000');var b=document.getElementById('temaBtn');if(b){b.setAttribute('aria-label',acik?'Koyu temaya geç':'Açık temaya geç');b.setAttribute('title',acik?'Koyu temaya geç':'Açık temaya geç');b.innerHTML='<svg viewBox="0 0 24 24">'+(acik?'<path d="'+TEMA_AY+'"/>':TEMA_GUNES)+'</svg>';}var sw=document.getElementById('upTema');if(sw)sw.checked=acik;}
+function temaDegis(){var acik=!document.documentElement.classList.contains('light');try{localStorage.setItem('tema',acik?'light':'dark');}catch(e){}temaUygula(acik);}
+(function(){var acik=true;try{if(localStorage.getItem('tema')==='dark')acik=false;}catch(e){}temaUygula(acik);})();
 const EP="@gites.depo",OK=/^[a-z0-9._-]{3,20}$/,PW=/^(?=.*[A-Z])(?=.*\d).{8,}$/;
 const ACILIS=Date.now(),MIN_SPLASH=2700;
 const app=initializeApp(CONFIG),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache()});

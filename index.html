@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=9">
 <style>
 .mark{background:#FFFFFF!important;border:1px solid rgba(0,0,0,.08);overflow:hidden}
 .mark img{width:100%!important;height:100%!important;object-fit:contain;display:block;filter:none!important}
@@ -167,24 +167,54 @@ html:not(.light) .p-badge.ok{color:#4ade80}
 html:not(.light) .p-badge.warn{color:#fbbf24}
 html:not(.light) .p-badge.bad{color:#f87171}
 
-.up-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.up-av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--pri);color:var(--pritx);font-size:21px;font-weight:700}
+.up-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.up-av-wrap{position:relative;flex:none;cursor:pointer}
+.up-av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--pri);color:var(--pritx);font-size:23px;font-weight:700;overflow:hidden;border:2px solid var(--line2);transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s ease}
+.up-av-wrap:hover .up-av{transform:scale(1.04);border-color:var(--ac)}
+.up-av img.av-img,#kim i img.av-img,.u-av img.av-img{width:100%;height:100%;object-fit:cover;display:block}
+.up-av-cam{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#fff;border:2px solid var(--s1);display:grid;place-items:center;pointer-events:none}
+.up-av-cam svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .up-info{flex:1;min-width:0}
 .up-info h3{margin:0;font-size:22px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .up-sub{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;color:var(--mu);flex-wrap:wrap}
+.up-bio{margin-top:4px;font-size:13px;color:var(--mu);line-height:1.3;word-break:break-word}
 .up-x{border-radius:999px;width:38px;height:38px}
-.up-seg{margin-bottom:16px}
-.up-seg button{padding:10px 6px;font-size:15px}
+.up-seg{margin-bottom:14px}
+.up-seg button{padding:9px 4px;font-size:14px}
 .up-seg button.on{background:var(--pri);color:var(--pritx)}
 .up-stats{margin-bottom:10px}
 .up-stats .stat{padding:12px 6px}
 .up-stats .stat b{font-size:28px}
-.up-chips{margin:0 0 14px}
-.up-card{background:var(--in);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:4px}
+.up-chips{margin:0 0 12px}
+.up-filt{display:flex;gap:6px;margin:0 0 10px}
+.up-filt button{flex:1;padding:7px 8px;border-radius:999px;border:1px solid var(--line2);background:var(--in);color:var(--mu);font-size:13px;font-weight:700;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s}
+.up-filt button.on{background:var(--pri);color:var(--pritx);border-color:var(--pri)}
+.up-card{background:var(--in);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.up-card:last-child{margin-bottom:4px}
 .up-card .l:first-child{margin-top:0}
 .up-list{max-height:220px;overflow-y:auto}
-#upS1 label.l{margin-top:10px}
-.up-sw{justify-content:space-between;margin-top:18px;cursor:pointer;color:var(--tx)}
+#upS1 label.l{margin-top:6px}
+.up-sw{justify-content:space-between;margin-top:14px;cursor:pointer;color:var(--tx);font-size:15px}
+.up-sw:first-child{margin-top:4px}
+.up-foto-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.up-foto-row .go{margin-top:0;padding:11px 14px;font-size:14px;flex:1;min-width:120px}
+.up-swatches{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+.up-swatch{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;position:relative;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease}
+.up-swatch:hover{transform:scale(1.12)}
+.up-swatch.on{transform:scale(1.12);box-shadow:0 0 0 2px var(--in),0 0 0 4px var(--tx)}
+.up-mini-seg{margin-top:6px}
+.up-mini-seg button{padding:9px 6px;font-size:14px}
+.up-mini-seg button.on{background:var(--pri);color:var(--pritx)}
+.up-details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.up-details summary{cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);list-style:none;display:flex;align-items:center;justify-content:space-between;padding:4px 0}
+.up-details summary::-webkit-details-marker{display:none}
+.up-details summary::after{content:"+";font-size:18px;font-weight:700;color:var(--ac);transition:transform .2s ease}
+.up-details[open] summary::after{content:"−"}
+.up-details-body{padding-top:8px}
+.up-reset{width:100%;margin-top:10px;padding:10px;background:none;border:1px dashed var(--line2);border-radius:999px;color:var(--mu);font-size:13.5px;font-weight:700;cursor:pointer;transition:color .18s,border-color .18s}
+.up-reset:hover{color:var(--tx);border-color:var(--ac)}
+.u-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--pri);color:var(--pritx);font-size:14px;font-weight:700;overflow:hidden;border:1.5px solid var(--line2)}
+#kim i{overflow:hidden;border:1.5px solid transparent}
 </style></head><body>
 <div class="wrap">
 <header><div class="mark"><img src="g.svg?v=5" alt="GİTES"></div>
@@ -225,7 +255,15 @@ html:not(.light) .p-badge.bad{color:#f87171}
 <section id="s1"><div class="card">
 <label class="l">İşlem</label>
 <div class="seg"><button id="bC" type="button" class="cik on" onclick="islemSec('Çıkış')">Çıkış · aldım</button><button id="bG" type="button" class="gir" onclick="islemSec('Giriş')">Giriş · getirdim</button></div>
-<label class="l" for="mal">Malzeme</label><select id="mal" onchange="malSecildi()"></select>
+<label class="l" for="malAra">Malzeme</label>
+<div class="mal-combo" id="malCombo">
+  <input id="mal" type="hidden" value="">
+  <span class="mal-sico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+  <input id="malAra" class="mal-inp" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="malList" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Malzeme adı veya kodu ara..." onfocus="malAc()" oninput="malFiltre(this.value)" onkeydown="malTus(event)">
+  <button id="malTemizleBtn" type="button" class="mal-clr hid" aria-label="Aramayı temizle" onmousedown="event.preventDefault()" onclick="malTemizle()"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  <button id="malOk" type="button" class="mal-arr" aria-label="Listeyi aç veya kapat" tabindex="-1" onmousedown="event.preventDefault()" onclick="malToggle()"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div id="malList" class="mal-list" role="listbox" aria-label="Malzeme listesi"></div>
+</div>
 <div id="info" class="info"></div>
 <label class="l" for="mik">Miktar</label>
 <div class="qty"><button type="button" aria-label="Azalt" onclick="art(-1)">−</button><input id="mik" type="number" inputmode="decimal" min="0" step="any" value="1"><button type="button" aria-label="Artır" onclick="art(1)">+</button></div>
@@ -303,17 +341,23 @@ html:not(.light) .p-badge.bad{color:#f87171}
 <button id="eSil" type="button" class="del" onclick="malzemeSil()">Malzemeyi sil</button></div></div>
 <div id="uPanel" class="ov" onclick="if(event.target===this)uPanelKapat()">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="upAd">
+    <input id="upFotoInp" type="file" accept="image/*" class="hid" onchange="upFotoSec(this)">
     <div class="up-head">
-      <div id="upAv" class="up-av">K</div>
+      <div class="up-av-wrap" role="button" tabindex="0" aria-label="Profil fotoğrafını değiştir" title="Profil fotoğrafını değiştir" onclick="upFotoAc()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();upFotoAc();}">
+        <div id="upAv" class="up-av">K</div>
+        <span class="up-av-cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      </div>
       <div class="up-info">
         <h3 id="upAd">Kullanıcı</h3>
         <div class="up-sub"><span id="upKul">@kullanici</span><span id="upRol" class="pill N">Personel</span></div>
+        <div id="upBioGoster" class="up-bio hid"></div>
       </div>
       <button type="button" class="ib up-x" aria-label="Kapat" onclick="uPanelKapat()"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="seg up-seg">
-      <button id="upTab1" type="button" class="on" onclick="upSekme(1)">Özet &amp; Geçmiş</button>
-      <button id="upTab2" type="button" onclick="upSekme(2)">Ayarlar</button>
+      <button id="upTab1" type="button" class="on" onclick="upSekme(1)">Özet</button>
+      <button id="upTab2" type="button" onclick="upSekme(2)">Görünüm</button>
+      <button id="upTab3" type="button" onclick="upSekme(3)">Hesap</button>
     </div>
     <div id="upS1">
       <div class="stats up-stats">
@@ -325,29 +369,85 @@ html:not(.light) .p-badge.bad{color:#f87171}
         <span class="chip">Bu ay: <b id="upAy">0</b></span>
         <span class="chip">Toplam adet: <b id="upAdet">0</b></span>
         <span class="chip">Son işlem: <b id="upSon">—</b></span>
+        <span id="upTelChip" class="chip hid">İletişim: <b id="upTelGoster"></b></span>
       </div>
-      <label class="l">Son bildirdiğim malzemeler</label>
+      <div class="up-filt" role="group" aria-label="Hareket filtresi">
+        <button id="upF0" type="button" class="on" onclick="upFiltreSec('')">Tümü</button>
+        <button id="upF1" type="button" onclick="upFiltreSec('Çıkış')">Çıkış</button>
+        <button id="upF2" type="button" onclick="upFiltreSec('Giriş')">Giriş</button>
+      </div>
       <div id="upListe" class="up-card up-list"><p class="hint" style="margin:0">Henüz kayıt bulunamadı.</p></div>
     </div>
     <div id="upS2" class="hid">
       <div class="up-card">
-        <label class="l" for="upSetAd">Görünen ad</label>
-        <input id="upSetAd" type="text" autocomplete="name" placeholder="Ad Soyad">
-        <label class="l" for="upEskiS">Mevcut şifre</label>
-        <input id="upEskiS" type="password" autocomplete="current-password" placeholder="Şifre değişecekse girin">
-        <label class="l" for="upYeniS">Yeni şifre</label>
-        <input id="upYeniS" type="password" autocomplete="new-password" placeholder="En az 8 karakter, 1 büyük harf, 1 rakam">
-        <label class="l" for="upYeniS2">Yeni şifre (tekrar)</label>
-        <input id="upYeniS2" type="password" autocomplete="new-password" placeholder="Yeni şifreyi tekrar girin">
-        <label class="filt up-sw"><span>Açık tema</span><input id="upTema" class="sw" type="checkbox" onchange="temaDegis(this)"></label>
-        <button id="upKayBtn" type="button" class="go" onclick="upAyarKaydet()">Ayarları kaydet</button>
-        <div id="mUP" class="msg"></div>
+        <label class="l">Profil fotoğrafı</label>
+        <p class="hint" style="font-size:13.5px;margin:0 0 6px">Kare olarak kırpılır ve otomatik sıkıştırılır.</p>
+        <div class="up-foto-row">
+          <button type="button" class="go" onclick="upFotoAc()">Fotoğraf yükle</button>
+          <button id="upFotoKaldirBtn" type="button" class="go sec hid" onclick="upFotoKaldir()">Fotoğrafı kaldır</button>
+        </div>
+        <label class="l" style="margin-top:16px">Avatar rengi</label>
+        <div id="upRenkRow" class="up-swatches" role="group" aria-label="Avatar rengi"></div>
+      </div>
+      <div class="up-card">
+        <label class="l">Tema</label>
+        <div class="seg up-mini-seg">
+          <button id="upTemaAcik" type="button" onclick="upTemaSec(true,this)">Açık</button>
+          <button id="upTemaKoyu" type="button" onclick="upTemaSec(false,this)">Koyu</button>
+        </div>
+        <label class="l" style="margin-top:16px">Vurgu rengi</label>
+        <div id="upAccentRow" class="up-swatches" role="group" aria-label="Vurgu rengi"></div>
+        <label class="l" style="margin-top:16px">Yazı boyutu</label>
+        <div class="seg up-mini-seg">
+          <button id="upYaziSm" type="button" onclick="upYaziSec('sm')">Küçük</button>
+          <button id="upYaziMd" type="button" onclick="upYaziSec('md')">Normal</button>
+          <button id="upYaziLg" type="button" onclick="upYaziSec('lg')">Büyük</button>
+        </div>
+        <label class="filt up-sw"><span>Kompakt görünüm</span><input id="upKompakt" class="sw" type="checkbox" onchange="upTercihToggle('kompakt',this.checked)"></label>
+        <label class="filt up-sw"><span>Animasyonları azalt</span><input id="upAzHareket" class="sw" type="checkbox" onchange="upTercihToggle('azHareket',this.checked)"></label>
       </div>
     </div>
+    <div id="upS3" class="hid">
+      <div class="up-card">
+        <label class="l" for="upSetAd">Görünen ad</label>
+        <input id="upSetAd" type="text" autocomplete="name" placeholder="Ad Soyad">
+        <label class="l" for="upSetBio">Görev / kısa not</label>
+        <input id="upSetBio" type="text" maxlength="60" placeholder="Örn: Elektrik teknisyeni · Gündüz vardiya">
+        <label class="l" for="upSetTel">Telefon / dahili</label>
+        <input id="upSetTel" type="text" inputmode="tel" maxlength="24" placeholder="Örn: 05xx xxx xx xx veya Dahili 104">
+        <label class="l" for="upSetSekme">Varsayılan açılış sekmesi</label>
+        <select id="upSetSekme">
+          <option value="1">Kayıt</option>
+          <option value="2">Stok</option>
+          <option value="3">Geçmiş</option>
+          <option value="5">Rehber</option>
+        </select>
+        <label class="l" for="upSetIslem">Varsayılan işlem yönü</label>
+        <select id="upSetIslem">
+          <option value="Çıkış">Çıkış · aldım</option>
+          <option value="Giriş">Giriş · getirdim</option>
+        </select>
+        <label class="filt up-sw"><span>Kaydetmeden önce onay sor</span><input id="upSetOnay" class="sw" type="checkbox" checked></label>
+        <details class="up-details">
+          <summary>Şifre değiştir</summary>
+          <div class="up-details-body">
+            <label class="l" for="upEskiS">Mevcut şifre</label>
+            <input id="upEskiS" type="password" autocomplete="current-password" placeholder="Şifre değişecekse girin">
+            <label class="l" for="upYeniS">Yeni şifre</label>
+            <input id="upYeniS" type="password" autocomplete="new-password" placeholder="En az 8 karakter, 1 büyük harf, 1 rakam">
+            <label class="l" for="upYeniS2">Yeni şifre (tekrar)</label>
+            <input id="upYeniS2" type="password" autocomplete="new-password" placeholder="Yeni şifreyi tekrar girin">
+          </div>
+        </details>
+        <button id="upKayBtn" type="button" class="go" onclick="upAyarKaydet()">Ayarları kaydet</button>
+        <button type="button" class="up-reset" onclick="upTercihSifirla()">Görünüm ve tercihleri sıfırla</button>
+      </div>
+    </div>
+    <div id="mUP" class="msg"></div>
     <div class="bt" style="margin-top:14px"><button type="button" onclick="uPanelKapat()">Kapat</button></div>
     <button type="button" class="del" onclick="uPanelKapat();cikisSor()">Çıkış yap</button>
   </div>
 </div>
 <div id="temaDalga" class="tema-dalga" aria-hidden="true"></div>
 <div id="toast"></div>
-<script type="module" src="app.js?v=6"></script></body></html>
+<script type="module" src="app.js?v=9"></script></body></html>

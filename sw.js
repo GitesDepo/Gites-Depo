@@ -1,9 +1,9 @@
-const V='gites-depo-v9';
+const V='gites-depo-v10';
 const SHELL=[
   './',
   'index.html',
-  'style.css?v=9',
-  'app.js?v=9',
+  'style.css?v=10',
+  'app.js?v=10',
   'firebase-config.js',
   'manifest.webmanifest?v=5',
   'g.svg?v=5',

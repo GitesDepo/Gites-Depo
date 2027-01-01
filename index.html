@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <style>
 .mark{background:#FFFFFF!important;border:1px solid rgba(0,0,0,.08);overflow:hidden}
 .mark img{width:100%!important;height:100%!important;object-fit:contain;display:block;filter:none!important}
@@ -246,7 +246,7 @@ html:not(.light) .p-badge.bad{color:#f87171}
 <div id="app" class="hid">
 <div class="tabs">
 <button id="t1" type="button" class="on" onclick="sekme(1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Kayıt</button>
-<button id="t2" type="button" onclick="sekme(2)"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Stok</button>
+<button id="t2" type="button" onclick="sekme(2)"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Stok<span id="t2Badge" class="t-badge hid" aria-label="Kritik stok sayısı">0</span></button>
 <button id="t3" type="button" onclick="sekme(3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Geçmiş</button>
 <button id="t4" type="button" class="hid" onclick="sekme(4)"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Malzeme</button>
 <button id="t5" type="button" onclick="sekme(5)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Rehber</button>
@@ -256,6 +256,7 @@ html:not(.light) .p-badge.bad{color:#f87171}
 <label class="l">İşlem</label>
 <div class="seg"><button id="bC" type="button" class="cik on" onclick="islemSec('Çıkış')">Çıkış · aldım</button><button id="bG" type="button" class="gir" onclick="islemSec('Giriş')">Giriş · getirdim</button></div>
 <label class="l" for="malAra">Malzeme</label>
+<div class="mal-row-wrap">
 <div class="mal-combo" id="malCombo">
   <input id="mal" type="hidden" value="">
   <span class="mal-sico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
@@ -264,9 +265,14 @@ html:not(.light) .p-badge.bad{color:#f87171}
   <button id="malOk" type="button" class="mal-arr" aria-label="Listeyi aç veya kapat" tabindex="-1" onmousedown="event.preventDefault()" onclick="malToggle()"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
   <div id="malList" class="mal-list" role="listbox" aria-label="Malzeme listesi"></div>
 </div>
+<button id="malQrBtn" type="button" class="mal-qr-btn" aria-label="QR veya barkod okut" title="QR / Barkod okut" onclick="qrTaraAc()"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><path d="M7 12h10"/></svg></button>
+</div>
+<div id="favWrap" class="fav-wrap hid"><span id="favLbl" class="fav-lbl">Favoriler</span><div id="favRow" class="fav-chips"></div></div>
 <div id="info" class="info"></div>
 <label class="l" for="mik">Miktar</label>
 <div class="qty"><button type="button" aria-label="Azalt" onclick="art(-1)">−</button><input id="mik" type="number" inputmode="decimal" min="0" step="any" value="1"><button type="button" aria-label="Artır" onclick="art(1)">+</button></div>
+<label class="l" for="notInp">İşlem notu / İş emri (isteğe bağlı)</label>
+<input id="notInp" type="text" maxlength="100" placeholder="Örn: Müşteri X bakımı, Makine no 14">
 <button id="kay" type="button" class="go" onclick="gonder()">Kaydet</button><div id="msg" class="msg"></div></div>
 <div style="margin-top:12px">
   <button id="pToggle" type="button" class="go sec" onclick="pAc()">Excel / PDF Listeden Toplu Düş</button>
@@ -289,10 +295,42 @@ html:not(.light) .p-badge.bad{color:#f87171}
 </section>
 <section id="s2" class="hid">
 <div class="stats"><div class="stat"><b id="sT">0</b><span>Toplam kalem</span></div><div class="stat"><b id="sA" style="color:var(--warn)">0</b><span>Azalan</span></div><div class="stat"><b id="sB" style="color:var(--bad)">0</b><span>Biten</span></div></div>
+<div class="s2-acts">
+  <button type="button" class="go sec" onclick="siparisAc()">Sipariş listesi</button>
+  <button id="sayimBtn" type="button" class="go sec hid" onclick="sayimAc()">Sayım modu</button>
+</div>
 <div class="card"><input id="ara" type="search" enterkeyhint="search" placeholder="Malzeme adı veya kodu ara..." oninput="listeCiz()">
 <label class="filt"><input id="az" class="sw" type="checkbox" onchange="listeCiz()">Sadece azalanları göster</label></div>
 <div class="card" id="liste"></div></section>
-<section id="s3" class="hid"><div class="card" id="gecmis"></div></section>
+<section id="s3" class="hid">
+<div id="ozetKart" class="card hid">
+  <label class="l">Son 30 gün · En çok çıkış</label>
+  <div id="top5Chart"></div>
+  <label class="l" style="margin-top:14px">Son 7 gün · Hareketler <span style="color:var(--bad);text-transform:none;letter-spacing:0">■ Çıkış</span> <span style="color:var(--ok);text-transform:none;letter-spacing:0">■ Giriş</span></label>
+  <div id="gun7Chart" class="days-chart"></div>
+</div>
+<div class="card">
+  <input id="gAra" type="search" enterkeyhint="search" placeholder="Malzeme, personel veya not ara..." oninput="gecmisCiz()">
+  <div class="g-filt-grid">
+    <select id="gTur" onchange="gecmisCiz()">
+      <option value="">Tüm işlemler</option>
+      <option value="Çıkış">Çıkış</option>
+      <option value="Giriş">Giriş</option>
+      <option value="Düzeltme">Düzeltme</option>
+    </select>
+    <select id="gKim" onchange="gecmisCiz()"><option value="">Tüm personel</option></select>
+    <input id="gBas" type="date" aria-label="Başlangıç tarihi" onchange="gecmisCiz()">
+    <input id="gBit" type="date" aria-label="Bitiş tarihi" onchange="gecmisCiz()">
+  </div>
+  <div class="g-filt-foot">
+    <span class="chip">Gösterilen: <b id="gSay">0</b></span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="chip" style="cursor:pointer;color:var(--tx)" onclick="gecmisFiltreTemizle()">Temizle</button>
+      <button type="button" class="go sec" onclick="gecmisExcelIndir()">Excel indir</button>
+    </div>
+  </div>
+</div>
+<div class="card" id="gecmis"></div></section>
 <section id="s4" class="hid">
 <div class="acts"><button type="button" class="go" onclick="duzenle()">+ Yeni malzeme</button><button type="button" class="go sec" onclick="xAc()">Excel'den aktar</button></div>
 <div id="m4d" class="msg" style="margin:-4px 0 14px"></div>
@@ -405,6 +443,8 @@ html:not(.light) .p-badge.bad{color:#f87171}
         </div>
         <label class="filt up-sw"><span>Kompakt görünüm</span><input id="upKompakt" class="sw" type="checkbox" onchange="upTercihToggle('kompakt',this.checked)"></label>
         <label class="filt up-sw"><span>Animasyonları azalt</span><input id="upAzHareket" class="sw" type="checkbox" onchange="upTercihToggle('azHareket',this.checked)"></label>
+        <label class="filt up-sw"><span>Titreşim geri bildirimi</span><input id="upHaptik" class="sw" type="checkbox" checked onchange="upTercihToggle('haptik',this.checked)"></label>
+        <label class="filt up-sw"><span>Sesli geri bildirim</span><input id="upSes" class="sw" type="checkbox" onchange="upTercihToggle('ses',this.checked)"></label>
       </div>
     </div>
     <div id="upS3" class="hid">
@@ -448,6 +488,95 @@ html:not(.light) .p-badge.bad{color:#f87171}
     <button type="button" class="del" onclick="uPanelKapat();cikisSor()">Çıkış yap</button>
   </div>
 </div>
+<div id="detayModal" class="ov" onclick="if(event.target===this)detayKapat()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="detAd">
+    <input id="detFotoInp" type="file" accept="image/*" class="hid" onchange="detFotoSec(this)">
+    <div class="det-head">
+      <div id="detFoto" class="det-foto" title="Parça fotoğrafı" onclick="detFotoTikla()">Foto</div>
+      <div class="up-info">
+        <h3 id="detAd">Malzeme</h3>
+        <div class="up-sub"><span id="detKod"></span><span id="detPill" class="pill Yeterli">YETERLİ</span></div>
+      </div>
+      <button type="button" class="ib up-x" aria-label="Kapat" onclick="detayKapat()"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div id="detChips" class="chips" style="margin:0 0 10px"></div>
+    <p id="detTanim" style="margin:0 0 12px"></p>
+    <div class="det-acts">
+      <button type="button" class="go cik" onclick="detayHizliIslem('Çıkış')">− Çıkış yap</button>
+      <button type="button" class="go gir" onclick="detayHizliIslem('Giriş')">+ Giriş yap</button>
+    </div>
+    <div class="det-sub-acts">
+      <button id="detFavBtn" type="button" class="chip" onclick="detFavToggle()">☆ Favori</button>
+      <button type="button" class="chip" onclick="detQrAc()">QR Etiket</button>
+      <button id="detFotoSilBtn" type="button" class="chip hid" onclick="detFotoKaldir()">Fotoğrafı sil</button>
+      <button id="detDuzBtn" type="button" class="chip hid" onclick="detDuzenle()">Düzenle</button>
+    </div>
+    <label class="l">Son hareketler</label>
+    <div id="detListe" class="up-card up-list" style="max-height:190px"></div>
+    <div id="mDet" class="msg"></div>
+    <div class="bt" style="margin-top:14px"><button type="button" onclick="detayKapat()">Kapat</button></div>
+  </div>
+</div>
+<div id="qrModal" class="ov" onclick="if(event.target===this)qrTaraKapat()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <h3 id="qrTitle">QR / Barkod okut</h3>
+    <p id="qrDurum" style="margin-bottom:8px">Kamerayı malzeme etiketine doğrultun veya kodu elle girin.</p>
+    <div id="qrVideoWrap" class="qr-video-wrap hid">
+      <video id="qrVideo" playsinline muted autoplay></video>
+      <div class="qr-frame" aria-hidden="true"></div>
+    </div>
+    <label class="l" for="qrManuelInp">Kod ile hızlı bul</label>
+    <div style="display:flex;gap:8px">
+      <input id="qrManuelInp" type="text" placeholder="Stok kodu veya barkod..." onkeydown="if(event.key==='Enter'){event.preventDefault();qrManuelAra();}">
+      <button type="button" class="go" style="width:auto;margin-top:0;padding:0 20px" onclick="qrManuelAra()">Bul</button>
+    </div>
+    <div id="mQr" class="msg"></div>
+    <div class="bt" style="margin-top:16px"><button type="button" onclick="qrTaraKapat()">Kapat</button></div>
+  </div>
+</div>
+<div id="qrLabelModal" class="ov" onclick="if(event.target===this)qrEtiketKapat()">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <h3>QR Raf Etiketi</h3>
+    <div class="qr-label-box">
+      <div class="ql-brand">GİTES ENDÜSTRİYEL DEPO</div>
+      <div id="qlSvg" class="ql-svg"></div>
+      <div id="qlAd" class="ql-ad"></div>
+      <div id="qlMeta" class="ql-meta"></div>
+    </div>
+    <div class="bt">
+      <button type="button" onclick="qrSvgIndir()">SVG indir</button>
+      <button type="button" class="y" onclick="window.print()">Yazdır</button>
+    </div>
+    <div class="bt" style="margin-top:10px"><button type="button" onclick="qrEtiketKapat()">Kapat</button></div>
+  </div>
+</div>
+<div id="siparisModal" class="ov" onclick="if(event.target===this)siparisKapat()">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <h3>Sipariş listesi</h3>
+    <p id="sipOzet">Kritik seviyedeki ve biten malzemeler.</p>
+    <div id="sipListe" class="up-card up-list" style="max-height:300px"></div>
+    <div class="det-acts" style="margin-top:12px">
+      <button type="button" class="go gir" onclick="siparisWhatsapp()">WhatsApp'ta paylaş</button>
+      <button type="button" class="go" onclick="siparisExcel()">Excel indir</button>
+    </div>
+    <button type="button" class="go sec" style="margin-top:0" onclick="siparisKopyala()">Metni kopyala</button>
+    <div id="mSip" class="msg"></div>
+    <div class="bt" style="margin-top:12px"><button type="button" onclick="siparisKapat()">Kapat</button></div>
+  </div>
+</div>
+<div id="sayimModal" class="ov" onclick="if(event.target===this)sayimKapat()">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <h3>Envanter sayım modu</h3>
+    <p style="margin-bottom:10px">Raftaki gerçek sayıyı girin; sadece doldurduğunuz ve farkı olan kalemler güncellenir.</p>
+    <input id="sayimAra" type="search" placeholder="Malzeme ara..." oninput="sayimCiz()">
+    <label class="filt" style="margin-top:10px"><input id="sayimFarkChk" class="sw" type="checkbox" onchange="sayimCiz()">Sadece fark olanları göster</label>
+    <div id="sayimOzet" class="chips" style="margin:10px 0"></div>
+    <div id="sayimListe" class="up-card up-list" style="max-height:300px"></div>
+    <button id="sayimKayBtn" type="button" class="go" onclick="sayimKaydet()">Farkları kaydet</button>
+    <div id="mSay" class="msg"></div>
+    <div class="bt" style="margin-top:12px"><button type="button" onclick="sayimKapat()">Kapat</button></div>
+  </div>
+</div>
 <div id="temaDalga" class="tema-dalga" aria-hidden="true"></div>
 <div id="toast"></div>
-<script type="module" src="app.js?v=9"></script></body></html>
+<script type="module" src="app.js?v=10"></script></body></html>

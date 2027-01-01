@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <style>
 .mark{background:#FFFFFF!important;border:1px solid rgba(0,0,0,.08);overflow:hidden}
 .mark img{width:100%!important;height:100%!important;object-fit:contain;display:block;filter:none!important}
@@ -188,7 +188,7 @@ html:not(.light) .p-badge.bad{color:#f87171}
 </style></head><body>
 <div class="wrap">
 <header><div class="mark"><img src="g.svg?v=5" alt="GİTES"></div>
-<div class="hdr-r"><div id="kim" role="button" tabindex="0" class="hid" onclick="kullaniciPanelAc()" onkeydown="if(event.key==='Enter'||event.key===' ')kullaniciPanelAc()"></div><button id="temaBtn" class="tbtn" type="button" aria-label="Koyu temaya geç" title="Koyu temaya geç" onclick="temaDegis()"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button></div></header>
+<div class="hdr-r"><div id="kim" role="button" tabindex="0" class="hid" onclick="kullaniciPanelAc()" onkeydown="if(event.key==='Enter'||event.key===' ')kullaniciPanelAc()"></div><button id="temaBtn" class="tbtn" type="button" aria-label="Koyu temaya geç" title="Koyu temaya geç" onclick="temaDegis(this)"><span class="tema-icons" aria-hidden="true"><svg class="tema-ico tema-sun" viewBox="0 0 24 24"><circle class="sun-core" cx="12" cy="12" r="4"/><g class="sun-rays"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="tema-ico tema-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span></button></div></header>
 <div id="yuk">
   <div class="g-stage" aria-label="Yükleniyor">
     <svg class="g-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
@@ -339,7 +339,7 @@ html:not(.light) .p-badge.bad{color:#f87171}
         <input id="upYeniS" type="password" autocomplete="new-password" placeholder="En az 8 karakter, 1 büyük harf, 1 rakam">
         <label class="l" for="upYeniS2">Yeni şifre (tekrar)</label>
         <input id="upYeniS2" type="password" autocomplete="new-password" placeholder="Yeni şifreyi tekrar girin">
-        <label class="filt up-sw"><span>Açık tema</span><input id="upTema" class="sw" type="checkbox" onchange="temaDegis()"></label>
+        <label class="filt up-sw"><span>Açık tema</span><input id="upTema" class="sw" type="checkbox" onchange="temaDegis(this)"></label>
         <button id="upKayBtn" type="button" class="go" onclick="upAyarKaydet()">Ayarları kaydet</button>
         <div id="mUP" class="msg"></div>
       </div>
@@ -348,5 +348,6 @@ html:not(.light) .p-badge.bad{color:#f87171}
     <button type="button" class="del" onclick="uPanelKapat();cikisSor()">Çıkış yap</button>
   </div>
 </div>
+<div id="temaDalga" class="tema-dalga" aria-hidden="true"></div>
 <div id="toast"></div>
-<script type="module" src="app.js?v=5"></script></body></html>
+<script type="module" src="app.js?v=6"></script></body></html>

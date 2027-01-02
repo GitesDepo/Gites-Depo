@@ -138,11 +138,19 @@ input[readonly]{opacity:.55}
 select:focus,input:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(242,140,30,.16)}
 .gap{margin-top:10px}
 .seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--in);border:1px solid var(--line2)}
-.seg button{flex:1;padding:13px 6px;border:0;border-radius:999px;background:none;color:var(--mu);font-size:16px;font-weight:700;cursor:pointer}
+.seg button{flex:1;padding:13px 6px;border:0;border-radius:999px;background:none;color:var(--mu);font-size:16px;font-weight:700;cursor:pointer;transition:color .25s ease,transform .16s ease}
 .seg .cik.on{background:rgba(248,113,113,.15);color:#fca5a5;box-shadow:inset 0 0 0 1px rgba(248,113,113,.5)}
 .seg .gir.on{background:rgba(74,222,128,.13);color:#86efac;box-shadow:inset 0 0 0 1px rgba(74,222,128,.45)}
 html.light .seg .cik.on{background:rgba(220,38,38,.12);color:#b91c1c;box-shadow:inset 0 0 0 1px rgba(220,38,38,.45)}
 html.light .seg .gir.on{background:rgba(22,163,74,.12);color:#15803d;box-shadow:inset 0 0 0 1px rgba(22,163,74,.45)}
+.islem-seg{position:relative;gap:0;isolation:isolate;overflow:hidden}
+.islem-seg button{position:relative;z-index:1;background:none!important;box-shadow:none!important;transition:color .28s cubic-bezier(.4,0,.2,1),transform .16s ease}
+.islem-seg button:active{transform:scale(.96)}
+.islem-seg .seg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;z-index:0;pointer-events:none;background-color:rgba(248,113,113,.16);box-shadow:inset 0 0 0 1px rgba(248,113,113,.55),0 4px 14px rgba(248,113,113,.18);transform:translateX(0);transition:transform .4s cubic-bezier(.34,1.38,.64,1),background-color .35s cubic-bezier(.4,0,.2,1),box-shadow .35s cubic-bezier(.4,0,.2,1);will-change:transform,background-color}
+.islem-seg[data-val="gir"] .seg-ind{transform:translateX(100%);background-color:rgba(74,222,128,.15);box-shadow:inset 0 0 0 1px rgba(74,222,128,.5),0 4px 14px rgba(74,222,128,.18)}
+html.light .islem-seg .seg-ind{background-color:rgba(220,38,38,.12);box-shadow:inset 0 0 0 1px rgba(220,38,38,.48),0 4px 12px rgba(220,38,38,.12)}
+html.light .islem-seg[data-val="gir"] .seg-ind{background-color:rgba(22,163,74,.12);box-shadow:inset 0 0 0 1px rgba(22,163,74,.45),0 4px 12px rgba(22,163,74,.12)}
+@media (prefers-reduced-motion:reduce){.islem-seg .seg-ind,.islem-seg button{transition-duration:.01ms!important}}
 .info{display:none;margin-top:12px;gap:8px;flex-wrap:wrap}
 .chip{display:inline-block;padding:7px 13px;border-radius:999px;background:var(--s2);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mu)}
 .chip b{color:var(--tx)}

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=15">
 <style>
 .mark{width:auto!important;height:44px!important;padding:7px 13px;border-radius:14px;background:#FFFFFF!important;border:1px solid rgba(0,0,0,.08);display:flex!important;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 8px rgba(2,0,102,.06);transition:background-color .4s ease,border-color .4s ease,box-shadow .4s ease}
 html:not(.light) .mark{border-color:rgba(255,255,255,.16);box-shadow:0 3px 12px rgba(0,0,0,.35)}
@@ -18,8 +18,12 @@ html:not(.light) .mark{border-color:rgba(255,255,255,.16);box-shadow:0 3px 12px 
 @media(max-width:420px){.mark{height:40px!important;padding:6px 10px}.mark img{height:22px!important;max-width:104px}}
 input[type=search]{width:100%;padding:14px 20px;font-size:17px;font-weight:600;color:var(--tx);background:var(--in);border:1px solid var(--line2);border-radius:999px;outline:0;appearance:none;-webkit-appearance:none}
 
+header{transition:opacity .35s ease}
+header:not(.hid){animation:hdrIn .38s cubic-bezier(.22,1,.36,1)}
+@keyframes hdrIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 #yuk{
-  min-height:64vh;
+  min-height:100vh;
+  min-height:100dvh;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -219,7 +223,7 @@ html:not(.light) .p-badge.bad{color:#f87171}
 #kim i{overflow:hidden;border:1.5px solid transparent}
 </style></head><body>
 <div class="wrap">
-<header><div class="mark"><img src="gites-logo.png?v=13" alt="GİTES"></div>
+<header id="hdr" class="hid"><div class="mark"><img src="gites-logo.png?v=13" alt="GİTES"></div>
 <div class="hdr-r"><div id="kim" role="button" tabindex="0" class="hid" onclick="kullaniciPanelAc()" onkeydown="if(event.key==='Enter'||event.key===' ')kullaniciPanelAc()"></div><button id="temaBtn" class="tbtn" type="button" aria-label="Koyu temaya geç" title="Koyu temaya geç" onclick="temaDegis(this)"><span class="tema-icons" aria-hidden="true"><svg class="tema-ico tema-sun" viewBox="0 0 24 24"><circle class="sun-core" cx="12" cy="12" r="4"/><g class="sun-rays"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="tema-ico tema-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span></button></div></header>
 <div id="yuk">
   <div class="g-stage" aria-label="Yükleniyor">
@@ -256,7 +260,7 @@ html:not(.light) .p-badge.bad{color:#f87171}
 <div class="pg"><h1 id="pgT">Stok kaydı</h1><p id="pgS">Depodan aldığınız ya da getirdiğiniz malzemeyi kaydedin.</p></div>
 <section id="s1"><div class="card">
 <label class="l">İşlem</label>
-<div class="seg"><button id="bC" type="button" class="cik on" onclick="islemSec('Çıkış')">Çıkış · aldım</button><button id="bG" type="button" class="gir" onclick="islemSec('Giriş')">Giriş · getirdim</button></div>
+<div id="islemSeg" class="seg islem-seg" data-val="cik"><span class="seg-ind" aria-hidden="true"></span><button id="bC" type="button" class="cik on" onclick="islemSec('Çıkış')">Çıkış · aldım</button><button id="bG" type="button" class="gir" onclick="islemSec('Giriş')">Giriş · getirdim</button></div>
 <label class="l" for="malAra">Malzeme</label>
 <div class="mal-row-wrap">
 <div class="mal-combo" id="malCombo">
@@ -581,4 +585,4 @@ html:not(.light) .p-badge.bad{color:#f87171}
 </div>
 <div id="temaDalga" class="tema-dalga" aria-hidden="true"></div>
 <div id="toast"></div>
-<script type="module" src="app.js?v=13"></script></body></html>
+<script type="module" src="app.js?v=15"></script></body></html>

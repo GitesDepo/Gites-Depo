@@ -312,6 +312,40 @@ html.light .det-acts .go.gir{background:rgba(22,163,74,.12);color:#15803d;border
 .say-diff.p{color:var(--ok)}
 .say-diff.m{color:var(--bad)}
 .say-diff.z{color:var(--mu)}
+@keyframes menuIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+@keyframes pgIn{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:none}
+}
+@keyframes ovIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes sheetIn{
+  from{opacity:0;transform:translateY(18px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+#giris:not(.hid),
+#app:not(.hid){animation:menuIn .4s cubic-bezier(.22,1,.36,1)}
+section:not(.hid){animation:menuIn .36s cubic-bezier(.22,1,.36,1)}
+section:not(.hid) > .card{animation:menuIn .38s cubic-bezier(.22,1,.36,1) backwards}
+section:not(.hid) > .card:nth-of-type(2){animation-delay:.045s}
+section:not(.hid) > .card:nth-of-type(3){animation-delay:.09s}
+section:not(.hid) > .card:nth-of-type(4){animation-delay:.135s}
+.pg.pg-anim{animation:pgIn .32s cubic-bezier(.22,1,.36,1)}
+#upS1:not(.hid),
+#upS2:not(.hid),
+#upS3:not(.hid){animation:menuIn .3s cubic-bezier(.22,1,.36,1)}
+#pPanel:not(.hid),
+#xPanel:not(.hid){animation:menuIn .32s cubic-bezier(.22,1,.36,1)}
+.ov.on{animation:ovIn .22s ease}
+.ov.on .sheet{animation:sheetIn .32s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){
+  #giris:not(.hid),#app:not(.hid),section:not(.hid),section:not(.hid) > .card,.pg.pg-anim,#upS1:not(.hid),#upS2:not(.hid),#upS3:not(.hid),#pPanel:not(.hid),#xPanel:not(.hid),.ov.on,.ov.on .sheet{animation:none!important}
+}
 @media print{
   body>*:not(#qrLabelModal){display:none!important}
   #qrLabelModal{position:static!important;display:block!important;background:#fff!important;padding:0!important}

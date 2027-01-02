@@ -386,7 +386,7 @@ var ACCENT_RENKLER=[
   {id:'rose',ad:'Gül',hex:'#e11d48'},
   {id:'indigo',ad:'İndigo',hex:'#6366f1'}
 ];
-var TERCIH_VARSAYILAN={accent:'orange',avRenk:'',yazi:'md',kompakt:false,azHareket:false,haptik:true,ses:false,varsayilanSekme:1,varsayilanIslem:'Çıkış',onaySor:true,favoriler:[]};
+var TERCIH_VARSAYILAN={accent:'orange',avRenk:'',yazi:'md',bgGorsel:true,kompakt:false,azHareket:false,haptik:true,ses:false,varsayilanSekme:1,varsayilanIslem:'Çıkış',onaySor:true,favoriler:[]};
 var TERCIH=Object.assign({},TERCIH_VARSAYILAN);
 var UP_FILTRE='',UP_KAYITLAR=[];
 function avRenkHex(id){for(var i=0;i<AV_RENKLER.length;i++)if(AV_RENKLER[i].id===id)return AV_RENKLER[i].hex;return '';}
@@ -427,6 +427,7 @@ function tercihUygula(){
   else r.removeAttribute('data-accent');
   if(TERCIH.yazi&&TERCIH.yazi!=='md')r.setAttribute('data-yazi',TERCIH.yazi);
   else r.removeAttribute('data-yazi');
+  r.classList.toggle('bg-kapali',TERCIH.bgGorsel===false);
   r.classList.toggle('kompakt',!!TERCIH.kompakt);
   r.classList.toggle('az-hareket',!!TERCIH.azHareket);
   upKontrolSenkron();
@@ -435,7 +436,7 @@ function tercihTemizleCikis(){
   var r=document.documentElement;
   r.removeAttribute('data-accent');
   r.removeAttribute('data-yazi');
-  r.classList.remove('kompakt','az-hareket');
+  r.classList.remove('bg-kapali','kompakt','az-hareket');
   TERCIH=Object.assign({},TERCIH_VARSAYILAN);
 }
 function upSwatchesCiz(){
@@ -455,6 +456,7 @@ function upKontrolSenkron(){
   ['Sm','Md','Lg'].forEach(function(k){
     var b=$('upYazi'+k);if(b)b.classList.toggle('on',TERCIH.yazi===k.toLowerCase());
   });
+  var bg=$('upBgGorsel');if(bg)bg.checked=TERCIH.bgGorsel!==false;
   var kp=$('upKompakt');if(kp)kp.checked=!!TERCIH.kompakt;
   var az=$('upAzHareket');if(az)az.checked=!!TERCIH.azHareket;
   var hp=$('upHaptik');if(hp)hp.checked=TERCIH.haptik!==false;
@@ -875,7 +877,7 @@ function kullaniciSil(id){
 }
 Object.assign(window,{temaDegis:temaDegis,sekme:sekme,islemSec:islemSec,art:art,malSecildi:malSecildi,malAc:malAc,malToggle:malToggle,malFiltre:malFiltre,malSec:malSec,malTemizle:malTemizle,malTus:malTus,listeCiz:listeCiz,rehberCiz:rehberCiz,gonder:gonder,sonIslemiGeriAl:sonIslemiGeriAl,mKapat:mKapat,mOnay:mOnay,duzeltSor:duzeltSor,duzeltSifirla:duzeltSifirla,dKapat:dKapat,duzeltKaydet:duzeltKaydet,gecmisCiz:gecmisCiz,gecmisFiltreTemizle:gecmisFiltreTemizle,gecmisExcelIndir:gecmisExcelIndir,favToggle:favToggle,favSec:favSec,detayAc:detayAc,detayKapat:detayKapat,detayHizliIslem:detayHizliIslem,detFavToggle:function(){if(DET_ID)favToggle(DET_ID);},detDuzenle:detDuzenle,detFotoTikla:detFotoTikla,detFotoSec:detFotoSec,detFotoKaldir:detFotoKaldir,detQrAc:detQrAc,qrEtiketKapat:qrEtiketKapat,qrSvgIndir:qrSvgIndir,qrTaraAc:qrTaraAc,qrTaraKapat:qrTaraKapat,qrManuelAra:qrManuelAra,siparisAc:siparisAc,sipAdetDegis:sipAdetDegis,siparisKapat:siparisKapat,siparisWhatsapp:siparisWhatsapp,siparisKopyala:siparisKopyala,siparisExcel:siparisExcel,sayimAc:sayimAc,sayimKapat:sayimKapat,sayimCiz:sayimCiz,sayimGir:sayimGir,sayimKaydet:sayimKaydet,girisYap:girisYap,cikisSor:cikisSor,kullaniciPanelAc:kullaniciPanelAc,uPanelKapat:uPanelKapat,upSekme:upSekme,upFiltreSec:upFiltreSec,upFotoAc:upFotoAc,upFotoSec:upFotoSec,upFotoKaldir:upFotoKaldir,upAvRenkSec:upAvRenkSec,upAccentSec:upAccentSec,upTemaSec:upTemaSec,upYaziSec:upYaziSec,upTercihToggle:upTercihToggle,upTercihSifirla:upTercihSifirla,upAyarKaydet:upAyarKaydet,ayarKaydet:ayarKaydet,testUyari:testUyari,kullaniciEkle:kullaniciEkle,aktifDegis:aktifDegis,kullaniciSil:kullaniciSil,malListe:malListe,duzenle:duzenle,duzenleKaydet:duzenleKaydet,eKapat:eKapat,malzemeSil:malzemeSil,xAc:xAc,excelSec:excelSec,onizlemeYenile:onizlemeYenile,tumSec:tumSec,rowSec:rowSec,excelUygula:excelUygula,pAc:pAc,pDosyaSec:pDosyaSec,pTumSec:pTumSec,pUygula:pUygula,pSatirSec:pSatirSec,pSatirDegis:pSatirDegis,pSatirAdet:pSatirAdet});
 if(CONFIG.apiKey.indexOf('BURAYA')===0)$('yuk').innerHTML='<b>Kurulum eksik</b><br><br>firebase-config.js dosyasını Firebase bilgilerinizle doldurun.';
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=10');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=11');
 
 var IMP=[],RAW=[],EDITID=null,tt=null;
 var AL={kod:['kod','stokkodu','malzemekodu'],ad:['malzemeadi','malzeme','ad','urunadi','urun'],unite:['unite','grup','kategori','bolum'],aciklama:['aciklama','tanim','detay','ozellik','aciklamasi'],birim:['birim'],raf:['rafyeri','raf','konum'],miktar:['mevcutstok','stok','mevcut','miktar','baslangicstogu','adet'],min:['minimumstok','minimum','minstok','min','kritikstok']};

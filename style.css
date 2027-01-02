@@ -23,15 +23,7 @@ html.az-hareket .tabs button:hover,html.az-hareket .tabs button:hover svg,html.a
 html,body{margin:0;min-height:100%;background:var(--bg)}
 body{font-family:Calibri,Carlito,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;color:var(--tx);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:calc(50px + env(safe-area-inset-bottom,0px))}
 button,input,select,textarea{font-family:inherit}
-.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 16px}
-.bg-makine{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;user-select:none;-webkit-user-select:none;transition:opacity .4s ease}
-.bg-makine img{position:absolute;bottom:-3vh;left:50%;height:74vh;width:auto;max-width:none;transform:translateX(-50%);opacity:.10;filter:grayscale(100%) brightness(1.45) contrast(1.06);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.35) 0%,rgba(0,0,0,1) 24%,rgba(0,0,0,1) 88%,rgba(0,0,0,.25) 100%);mask-image:linear-gradient(to top,rgba(0,0,0,.35) 0%,rgba(0,0,0,1) 24%,rgba(0,0,0,1) 88%,rgba(0,0,0,.25) 100%);transition:opacity .5s cubic-bezier(.4,0,.2,1),filter .5s cubic-bezier(.4,0,.2,1)}
-html.light .bg-makine img{opacity:.055;filter:grayscale(100%) contrast(1.05)}
-@media (min-width:960px){
-  .bg-makine img{left:auto;right:clamp(16px,4.5vw,84px);bottom:-2vh;height:min(88vh,780px);transform:none;opacity:.14}
-  html.light .bg-makine img{opacity:.08}
-}
-html.bg-kapali .bg-makine{opacity:0!important}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
 header{padding:calc(18px + env(safe-area-inset-top,0px)) 0 4px;display:flex;align-items:center;gap:12px}
 .mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:#0d0d0f;border:1px solid #2f2f35}
 .mark img{width:23px;height:auto;display:block}
@@ -99,7 +91,6 @@ html.tema-gecis body *:not(input.sw):not(.tbtn):not(.tema-dalga)::after{
   transition-timing-function:cubic-bezier(.4,0,.2,1)!important;
 }
 html.tema-gecis .g-bar i{transition:none!important}
-html.tema-gecis .bg-makine img{transition:opacity .5s cubic-bezier(.4,0,.2,1),filter .5s cubic-bezier(.4,0,.2,1)!important}
 html.tema-gecis input.sw::after{transition:left .2s ease,background-color .48s cubic-bezier(.4,0,.2,1)!important}
 @media (prefers-reduced-motion:reduce){
   .tbtn,.tbtn svg.tema-ico,.tema-sun .sun-rays,.tema-sun .sun-core,.tabs button,.tabs svg,.mal-sico{transition-duration:.01ms!important}
@@ -315,7 +306,6 @@ html.light .det-acts .go.gir{background:rgba(22,163,74,.12);color:#15803d;border
 .say-diff.z{color:var(--mu)}
 @media print{
   body>*:not(#qrLabelModal){display:none!important}
-  .bg-makine{display:none!important}
   #qrLabelModal{position:static!important;display:block!important;background:#fff!important;padding:0!important}
   #qrLabelModal .sheet{border:0!important;box-shadow:none!important;max-width:none!important;padding:0!important;background:#fff!important}
   #qrLabelModal .sheet>*:not(.qr-label-box){display:none!important}

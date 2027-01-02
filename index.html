@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=18">
 <style>
 .mark{width:auto!important;height:44px!important;padding:7px 13px;border-radius:14px;background:#FFFFFF!important;border:1px solid rgba(0,0,0,.08);display:flex!important;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 8px rgba(2,0,102,.06);transition:background-color .4s ease,border-color .4s ease,box-shadow .4s ease}
 html:not(.light) .mark{border-color:rgba(255,255,255,.16);box-shadow:0 3px 12px rgba(0,0,0,.35)}
@@ -361,7 +361,17 @@ html:not(.light) .p-badge.bad{color:#f87171}
 <input id="uAd" type="text" placeholder="Ad Soyad"><input id="uK" class="gap" type="text" placeholder="Kullanıcı adı (a-z, 0-9)" autocapitalize="none">
 <input id="uS" class="gap" type="password" placeholder="En az 8 karakter, 1 büyük harf, 1 rakam" autocomplete="new-password">
 <select id="uR" class="gap"><option value="teknisyen">Teknisyen</option><option value="tekniker">Tekniker</option><option value="ustabasi">Ustabaşı</option><option value="depo">Depo Sorumlusu</option><option value="personel">Atölye Personeli</option><option value="admin">Yönetici</option></select>
-<button type="button" class="go" onclick="kullaniciEkle()">Ekle</button><div id="m4b" class="msg"></div><div id="uListe" style="margin-top:12px"></div></div></section>
+<button type="button" class="go" onclick="kullaniciEkle()">Ekle</button><div id="m4b" class="msg"></div><div id="uListe" style="margin-top:12px"></div></div>
+<div class="card danger-card">
+  <label class="l" style="color:var(--bad)">Hareket geçmişini sıfırla (Yönetici)</label>
+  <p class="hint" style="margin-bottom:10px">Geçmişteki tüm stok hareket kayıtları kalıcı olarak silinir. Mevcut stok miktarları ve malzeme listesi etkilenmez.</p>
+  <div class="chips" style="margin:0 0 12px"><span class="chip">Kayıtlı hareket: <b id="m4cSay">0</b></span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="go sec" style="margin-top:0;flex:1;min-width:140px;padding:13px" onclick="gecmisExcelIndir()">Excel yedek al</button>
+    <button id="hrSilBtn" type="button" class="go danger-btn" style="margin-top:0;flex:1;min-width:160px;padding:13px" onclick="hareketleriSifirlaAc()">Tüm hareketleri sıfırla</button>
+  </div>
+  <div id="m4c" class="msg"></div>
+</div></section>
 </div></div>
 <div id="modal" class="ov"><div class="sheet"><h3 id="mB">Onayla</h3><p id="mTxt"></p><div class="bt"><button type="button" onclick="mKapat()">Vazgeç</button><button id="mY" type="button" class="y" onclick="mOnay()">Kaydet</button></div></div></div>
 <div id="dModal" class="ov"><div class="sheet"><h3>Hatalı kaydı düzelt</h3><p id="dBilgi"></p>
@@ -583,6 +593,19 @@ html:not(.light) .p-badge.bad{color:#f87171}
     <div class="bt" style="margin-top:12px"><button type="button" onclick="sayimKapat()">Kapat</button></div>
   </div>
 </div>
+<div id="hrResetModal" class="ov" onclick="if(event.target===this)hareketleriSifirlaKapat()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="hrResetT">
+    <h3 id="hrResetT" style="color:var(--bad)">Hareketleri sıfırla</h3>
+    <p id="hrResetInfo">Tüm stok hareket kayıtları kalıcı olarak silinecek. Mevcut stok miktarları değişmez.</p>
+    <label class="l" for="hrResetOnay">Onaylamak için SIFIRLA yazın</label>
+    <input id="hrResetOnay" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SIFIRLA" oninput="hareketleriSifirlaKontrol(this.value)">
+    <div id="mHrReset" class="msg"></div>
+    <div class="bt" style="margin-top:16px">
+      <button type="button" onclick="hareketleriSifirlaKapat()">Vazgeç</button>
+      <button id="hrResetConfirmBtn" type="button" class="y danger-solid" disabled onclick="hareketleriSifirla()">Kalıcı olarak sil</button>
+    </div>
+  </div>
+</div>
 <div id="temaDalga" class="tema-dalga" aria-hidden="true"></div>
 <div id="toast"></div>
-<script type="module" src="app.js?v=16"></script></body></html>
+<script type="module" src="app.js?v=18"></script></body></html>

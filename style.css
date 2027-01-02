@@ -161,6 +161,12 @@ html.light .islem-seg[data-val="gir"] .seg-ind{background-color:rgba(22,163,74,.
 .go{width:100%;margin-top:20px;padding:16px;font-size:17px;font-weight:700;color:var(--pritx);background:var(--pri);border:0;border-radius:999px;cursor:pointer}
 .go:disabled{opacity:.4}
 .go.sec{background:transparent;color:var(--tx);border:1px solid var(--line2)}
+.danger-card{border-color:rgba(248,113,113,.38)}
+html.light .danger-card{border-color:rgba(220,38,38,.32)}
+.go.danger-btn{background:rgba(248,113,113,.13);color:#fca5a5;border:1px solid rgba(248,113,113,.45)}
+html.light .go.danger-btn{background:rgba(220,38,38,.09);color:#b91c1c;border-color:rgba(220,38,38,.4)}
+.ov .bt button.danger-solid{background:var(--bad);color:#fff;border:0}
+.ov .bt button.danger-solid:disabled{opacity:.38;cursor:not-allowed}
 .acts{display:flex;gap:10px;margin-bottom:14px}.acts .go{margin-top:0;padding:14px}
 .msg{display:none;margin-top:14px;padding:13px 15px;border-radius:14px;font-size:15px;font-weight:600;line-height:1.45}
 .msg.ok{display:block;background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.35);color:#86efac}

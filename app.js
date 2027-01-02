@@ -238,7 +238,11 @@ function gecmisFiltreli(){
 function gecmisKimDoldur(){
   var sel=$('gKim');if(!sel)return;
   var eski=sel.value,set={},list=[];
-  MOVES.forEach(function(x){if(x.kim&&!set[x.kim]){set[x.kim]=1;list.push(x.kim);}});
+  if(ME&&ME.rol==='admin'&&USERS.length){
+    USERS.forEach(function(u){if(u.ad&&!set[u.ad]){set[u.ad]=1;list.push(u.ad);}});
+  }else{
+    MOVES.forEach(function(x){if(x.kim&&!set[x.kim]){set[x.kim]=1;list.push(x.kim);}});
+  }
   list.sort();
   sel.innerHTML='<option value="">Tüm personel</option>'+list.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>';}).join('');
   if(eski&&set[eski])sel.value=eski;
@@ -295,6 +299,7 @@ function gecmisCiz(){
   gecmisKimDoldur();
   var filtreli=gecmisFiltreli();
   if($('gSay'))$('gSay').textContent=filtreli.length;
+  if($('m4cSay'))$('m4cSay').textContent=MOVES.length;
   var h='';
   filtreli.forEach(function(x){
     var d=x.zaman&&x.zaman.toDate?x.zaman.toDate().toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'...';
@@ -728,7 +733,7 @@ function basla(){
   unsub.push(onSnapshot(mq,function(s){MOVES=s.docs.map(function(d){return Object.assign({id:d.id},d.data());});gecmisCiz();},hata));
   if(ME.rol==='admin'){
     unsub.push(onSnapshot(doc(db,'config','uyari'),function(s){AYAR=s.exists()?s.data():{};$('aTel').value=AYAR.telefon||'';$('aKey').value=AYAR.apikey||'';},hata));
-    unsub.push(onSnapshot(collection(db,'users'),function(s){USERS=s.docs.map(function(d){return Object.assign({id:d.id},d.data());});kullaniciCiz();},hata));
+    unsub.push(onSnapshot(collection(db,'users'),function(s){USERS=s.docs.map(function(d){return Object.assign({id:d.id},d.data());});kullaniciCiz();gecmisKimDoldur();},hata));
   }
   acilisGoster(function(){
     if(!ME)return;
@@ -868,14 +873,91 @@ async function kullaniciEkle(){
 }
 async function aktifDegis(id,v){try{await updateDoc(doc(db,'users',id),{aktif:v});}catch(e){alert('Hata: '+e.message);}}
 function kullaniciSil(id){
+  if(!ME||ME.rol!=='admin')return;
   var u=USERS.filter(function(x){return x.id===id;})[0];if(!u||u.id===ME.uid)return;
-  sor('Personeli sil',u.ad+' ('+u.kullanici+') silinsin mi? Uygulamaya erişimi hemen kapatılır.','Sil',async function(){
-    try{await deleteDoc(doc(db,'users',id));toast('Silindi: '+u.ad);}catch(e){toast('Silinemedi: '+e.message);}
+  sor('Personeli sil',u.ad+' ('+u.kullanici+') hesabı ve bu kişiye ait stok hareket kayıtları veritabanından kalıcı olarak silinsin mi? (Mevcut stok miktarları etkilenmez.)','Sil',async function(){
+    try{
+      await deleteDoc(doc(db,'users',id));
+      var ayniAdVar=USERS.some(function(x){return x.id!==id&&x.ad===u.ad;});
+      var silinenHr=0,hrHata=false;
+      if(u.ad&&!ayniAdVar){
+        try{
+          var snap=await getDocs(query(collection(db,'moves'),where('kim','==',u.ad)));
+          for(var i=0;i<snap.docs.length;i+=400){
+            var b=writeBatch(db);
+            snap.docs.slice(i,i+400).forEach(function(d){b.delete(d.ref);});
+            await b.commit();
+            silinenHr+=Math.min(400,snap.docs.length-i);
+          }
+          MOVES=MOVES.filter(function(x){return x.kim!==u.ad;});
+        }catch(e){hrHata=true;}
+      }
+      USERS=USERS.filter(function(x){return x.id!==id;});
+      kullaniciCiz();gecmisCiz();
+      if(hrHata)toast(u.ad+' silindi; hareketleri silmek için Firestore moves delete izni gerekli.');
+      else toast('Silindi: '+u.ad+(silinenHr?' ('+silinenHr+' hareket kaydı da silindi)':''));
+    }catch(e){toast('Silinemedi: '+e.message);}
   });
 }
-Object.assign(window,{temaDegis:temaDegis,sekme:sekme,islemSec:islemSec,art:art,malSecildi:malSecildi,malAc:malAc,malToggle:malToggle,malFiltre:malFiltre,malSec:malSec,malTemizle:malTemizle,malTus:malTus,listeCiz:listeCiz,rehberCiz:rehberCiz,gonder:gonder,sonIslemiGeriAl:sonIslemiGeriAl,mKapat:mKapat,mOnay:mOnay,duzeltSor:duzeltSor,duzeltSifirla:duzeltSifirla,dKapat:dKapat,duzeltKaydet:duzeltKaydet,gecmisCiz:gecmisCiz,gecmisFiltreTemizle:gecmisFiltreTemizle,gecmisExcelIndir:gecmisExcelIndir,favToggle:favToggle,favSec:favSec,detayAc:detayAc,detayKapat:detayKapat,detayHizliIslem:detayHizliIslem,detFavToggle:function(){if(DET_ID)favToggle(DET_ID);},detDuzenle:detDuzenle,detFotoTikla:detFotoTikla,detFotoSec:detFotoSec,detFotoKaldir:detFotoKaldir,detQrAc:detQrAc,qrEtiketKapat:qrEtiketKapat,qrSvgIndir:qrSvgIndir,qrTaraAc:qrTaraAc,qrTaraKapat:qrTaraKapat,qrManuelAra:qrManuelAra,siparisAc:siparisAc,sipAdetDegis:sipAdetDegis,siparisKapat:siparisKapat,siparisWhatsapp:siparisWhatsapp,siparisKopyala:siparisKopyala,siparisExcel:siparisExcel,sayimAc:sayimAc,sayimKapat:sayimKapat,sayimCiz:sayimCiz,sayimGir:sayimGir,sayimKaydet:sayimKaydet,girisYap:girisYap,cikisSor:cikisSor,kullaniciPanelAc:kullaniciPanelAc,uPanelKapat:uPanelKapat,upSekme:upSekme,upFiltreSec:upFiltreSec,upFotoAc:upFotoAc,upFotoSec:upFotoSec,upFotoKaldir:upFotoKaldir,upAvRenkSec:upAvRenkSec,upAccentSec:upAccentSec,upTemaSec:upTemaSec,upYaziSec:upYaziSec,upTercihToggle:upTercihToggle,upTercihSifirla:upTercihSifirla,upAyarKaydet:upAyarKaydet,ayarKaydet:ayarKaydet,testUyari:testUyari,kullaniciEkle:kullaniciEkle,aktifDegis:aktifDegis,kullaniciSil:kullaniciSil,malListe:malListe,duzenle:duzenle,duzenleKaydet:duzenleKaydet,eKapat:eKapat,malzemeSil:malzemeSil,xAc:xAc,excelSec:excelSec,onizlemeYenile:onizlemeYenile,tumSec:tumSec,rowSec:rowSec,excelUygula:excelUygula,pAc:pAc,pDosyaSec:pDosyaSec,pTumSec:pTumSec,pUygula:pUygula,pSatirSec:pSatirSec,pSatirDegis:pSatirDegis,pSatirAdet:pSatirAdet});
+function hareketleriSifirlaAc(){
+  if(!ME||ME.rol!=='admin')return;
+  $('m4c').className='msg';
+  $('mHrReset').className='msg';
+  $('hrResetOnay').value='';
+  $('hrResetConfirmBtn').disabled=true;
+  $('hrResetConfirmBtn').textContent='Kalıcı olarak sil';
+  $('hrResetInfo').textContent=(MOVES.length?('Toplam '+MOVES.length+' hareket kaydı kalıcı olarak silinecek.'):'Veritabanındaki tüm stok hareket kayıtları kontrol edilip silinecek.')+' Mevcut stok miktarları etkilenmez.';
+  $('hrResetModal').classList.add('on');
+  setTimeout(function(){if($('hrResetOnay'))$('hrResetOnay').focus();},120);
+}
+function hareketleriSifirlaKapat(){
+  $('hrResetModal').classList.remove('on');
+}
+function hareketleriSifirlaKontrol(val){
+  var ok=norm(val)==='sifirla';
+  if($('hrResetConfirmBtn'))$('hrResetConfirmBtn').disabled=!ok;
+}
+async function hareketleriSifirla(){
+  if(!ME||ME.rol!=='admin')return;
+  if(norm($('hrResetOnay').value)!=='sifirla'){
+    return mesaj('mHrReset','Lütfen onaylamak için SIFIRLA yazın.',false);
+  }
+  $('hrResetConfirmBtn').disabled=true;
+  $('hrResetConfirmBtn').textContent='Siliniyor...';
+  $('mHrReset').className='msg';
+  try{
+    var snap=await getDocs(collection(db,'moves'));
+    if(!snap.docs.length){
+      hareketleriSifirlaKapat();
+      mesaj('m4c','Silinecek hareket kaydı bulunamadı.',true);
+      toast('Silinecek hareket kaydı yok.');
+      return;
+    }
+    var silinen=0;
+    for(var i=0;i<snap.docs.length;i+=400){
+      var b=writeBatch(db);
+      snap.docs.slice(i,i+400).forEach(function(d){b.delete(d.ref);});
+      await b.commit();
+      silinen+=Math.min(400,snap.docs.length-i);
+    }
+    SON_ISLEM=null;
+    MOVES=[];
+    gecmisCiz();
+    hareketleriSifirlaKapat();
+    geriBildirim('ok');
+    mesaj('m4c',silinen+' hareket kaydı kalıcı olarak silindi.',true);
+    toast(silinen+' hareket kaydı silindi.');
+  }catch(e){
+    geriBildirim('err');
+    var msg=e&&e.code==='permission-denied'?'Silme izni reddedildi. Firebase Firestore kurallarında yönetici için moves silme iznini açmanız gerekiyor.':'Silinemedi: '+(e&&e.message?e.message:'Hata');
+    mesaj('mHrReset',msg,false);
+    $('hrResetConfirmBtn').disabled=false;
+    $('hrResetConfirmBtn').textContent='Kalıcı olarak sil';
+  }
+}
+Object.assign(window,{temaDegis:temaDegis,sekme:sekme,islemSec:islemSec,art:art,malSecildi:malSecildi,malAc:malAc,malToggle:malToggle,malFiltre:malFiltre,malSec:malSec,malTemizle:malTemizle,malTus:malTus,listeCiz:listeCiz,rehberCiz:rehberCiz,gonder:gonder,sonIslemiGeriAl:sonIslemiGeriAl,mKapat:mKapat,mOnay:mOnay,duzeltSor:duzeltSor,duzeltSifirla:duzeltSifirla,dKapat:dKapat,duzeltKaydet:duzeltKaydet,gecmisCiz:gecmisCiz,gecmisFiltreTemizle:gecmisFiltreTemizle,gecmisExcelIndir:gecmisExcelIndir,favToggle:favToggle,favSec:favSec,detayAc:detayAc,detayKapat:detayKapat,detayHizliIslem:detayHizliIslem,detFavToggle:function(){if(DET_ID)favToggle(DET_ID);},detDuzenle:detDuzenle,detFotoTikla:detFotoTikla,detFotoSec:detFotoSec,detFotoKaldir:detFotoKaldir,detQrAc:detQrAc,qrEtiketKapat:qrEtiketKapat,qrSvgIndir:qrSvgIndir,qrTaraAc:qrTaraAc,qrTaraKapat:qrTaraKapat,qrManuelAra:qrManuelAra,siparisAc:siparisAc,sipAdetDegis:sipAdetDegis,siparisKapat:siparisKapat,siparisWhatsapp:siparisWhatsapp,siparisKopyala:siparisKopyala,siparisExcel:siparisExcel,sayimAc:sayimAc,sayimKapat:sayimKapat,sayimCiz:sayimCiz,sayimGir:sayimGir,sayimKaydet:sayimKaydet,girisYap:girisYap,cikisSor:cikisSor,kullaniciPanelAc:kullaniciPanelAc,uPanelKapat:uPanelKapat,upSekme:upSekme,upFiltreSec:upFiltreSec,upFotoAc:upFotoAc,upFotoSec:upFotoSec,upFotoKaldir:upFotoKaldir,upAvRenkSec:upAvRenkSec,upAccentSec:upAccentSec,upTemaSec:upTemaSec,upYaziSec:upYaziSec,upTercihToggle:upTercihToggle,upTercihSifirla:upTercihSifirla,upAyarKaydet:upAyarKaydet,ayarKaydet:ayarKaydet,testUyari:testUyari,kullaniciEkle:kullaniciEkle,aktifDegis:aktifDegis,kullaniciSil:kullaniciSil,hareketleriSifirlaAc:hareketleriSifirlaAc,hareketleriSifirlaKapat:hareketleriSifirlaKapat,hareketleriSifirlaKontrol:hareketleriSifirlaKontrol,hareketleriSifirla:hareketleriSifirla,malListe:malListe,duzenle:duzenle,duzenleKaydet:duzenleKaydet,eKapat:eKapat,malzemeSil:malzemeSil,xAc:xAc,excelSec:excelSec,onizlemeYenile:onizlemeYenile,tumSec:tumSec,rowSec:rowSec,excelUygula:excelUygula,pAc:pAc,pDosyaSec:pDosyaSec,pTumSec:pTumSec,pUygula:pUygula,pSatirSec:pSatirSec,pSatirDegis:pSatirDegis,pSatirAdet:pSatirAdet});
 if(CONFIG.apiKey.indexOf('BURAYA')===0)$('yuk').innerHTML='<b>Kurulum eksik</b><br><br>firebase-config.js dosyasını Firebase bilgilerinizle doldurun.';
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=16');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=18');
 
 var IMP=[],RAW=[],EDITID=null,tt=null;
 var AL={kod:['kod','stokkodu','malzemekodu'],ad:['malzemeadi','malzeme','ad','urunadi','urun'],unite:['unite','grup','kategori','bolum'],aciklama:['aciklama','tanim','detay','ozellik','aciklamasi'],birim:['birim'],raf:['rafyeri','raf','konum'],miktar:['mevcutstok','stok','mevcut','miktar','baslangicstogu','adet'],min:['minimumstok','minimum','minstok','min','kritikstok']};
